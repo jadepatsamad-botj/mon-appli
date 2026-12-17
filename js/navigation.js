@@ -11,6 +11,8 @@ function updateNav(name) {
   var logged = !!(currentUser && currentProfile);
   document.body.classList.toggle("nav-on", logged && NO_TABBAR.indexOf(name) === -1);
   document.body.classList.toggle("chat-on", name === "chat");
+  // Fond rose poudré très clair dans toute l'appli connectée (la page d'accueil publique reste blanche)
+  document.body.classList.toggle("app-on", !!currentUser && name !== "auth" && name !== "legal");
   document.body.classList.toggle("landing-on", !logged && (name === "auth" || name === "legal"));
   document.body.classList.toggle("setup-on", !!currentUser && !currentProfile && name === "profile");
   if (logged) document.body.classList.remove("auth-open");

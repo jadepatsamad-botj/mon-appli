@@ -161,3 +161,20 @@ body.boot-app::before { content: "Jade"; position: fixed; inset: 0; display: gri
 #reset .rpw-title { display: block; margin: 8px 0 6px; text-align: center; font-family: var(--font-title); font-weight: 400; font-size: 1.9rem; }
 #reset .sub { text-align: center; }
 main:has(> #reset:not([hidden])) .topbar .sub, main:has(> #reset:not([hidden])) .top-actions { display: none !important; }
+
+/* ---------- Appli connectée : un peu de couleur, fond rose poudré très clair ----------
+   Les cartes, champs et bulles restent blancs pour bien ressortir sur ce fond doux. */
+body.app-on, body.boot-app { --bg: #fbf5f2; }
+html:has(body.app-on), html:has(body.boot-app) { background: #fbf5f2; }
+body.app-on .topbar { background: rgba(251, 245, 242, .92) !important; }
+body.app-on #tabbar { background: rgba(251, 245, 242, .95) !important; }
+body.app-on .isearch, body.app-on #jadebox { background: var(--card) !important; }
+body.app-on .ipic, body.app-on .photo, body.app-on .slot, body.app-on .arow img, body.app-on .view-photo, body.app-on .mrow img, body.app-on .mrow .mph { background: #f3e7e1; }
+body.app-on .mbti-quiz { background: var(--card); }
+@media (prefers-color-scheme: dark) {
+  body.app-on, body.boot-app { --bg: #141316; }
+  html:has(body.app-on), html:has(body.boot-app) { background: #141316; }
+  body.app-on .topbar { background: rgba(20, 19, 22, .92) !important; }
+  body.app-on #tabbar { background: rgba(20, 19, 22, .95) !important; }
+  body.app-on .ipic, body.app-on .photo, body.app-on .slot, body.app-on .arow img, body.app-on .view-photo, body.app-on .mrow img, body.app-on .mrow .mph { background: var(--card); }
+}
