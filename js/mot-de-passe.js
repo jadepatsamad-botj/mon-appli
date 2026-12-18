@@ -11,7 +11,8 @@ NO_TABBAR.push("reset");
 function resetErrorText(err) {
   var m = String((err && (err.message || err.msg || err.error_description)) || err || "");
   if (/rate|seconds|too many|security purposes/i.test(m)) return t("reset_rate");
-  if (/sending|smtp|not authorized|authorised|unauthorized|confirmation|mail/i.test(m)) return t("reset_smtp");
+  // On ajoute la raison donnée par Supabase, pour savoir quoi régler (SMTP, domaine, clé…)
+  if (/sending|smtp|not authorized|authorised|unauthorized|confirmation|mail/i.test(m)) return t("reset_smtp") + (m ? " (" + m + ")" : "");
   return t("reset_err") + (m ? " (" + m + ")" : "");
 }
 
