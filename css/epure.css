@@ -195,3 +195,6 @@ body.app-on .mbti-quiz { background: var(--card); }
 .spoken-x { width: 40px; height: 40px; flex: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); font-size: 1.2rem; line-height: 1; cursor: pointer; }
 .add-lang { width: auto; margin: 8px 0 14px; padding: 8px 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
 .add-lang:hover { text-decoration: underline; }
+
+/* Le genre affiché suit « Je cherche » du profil : plus de filtre « Je veux voir » */
+#f-gender, label[for="f-gender"], .pick-src { display: none !important; }

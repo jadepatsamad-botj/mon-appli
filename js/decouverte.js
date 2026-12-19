@@ -13,6 +13,10 @@ function membersQuery(exclude) {
   if (exclude && exclude.length) q = q.not("id", "in", "(" + exclude.join(",") + ")");
   q = q.not("photo_path", "is", null);
   ["suspended", "hidden", "under_review"].forEach(function (c) { if (!MISSING_COLS[c]) q = q.not(c, "is", true); });
+  // Chacun ne voit que ce qu'il a choisi dans « Je cherche », et seulement les membres qui le cherchent aussi
+  var me = currentProfile;
+  if (me && me.looking_for) q = q.eq("gender", me.looking_for);
+  if (me && me.gender) q = q.eq("looking_for", me.gender);
   return q;
 }
 
@@ -28,7 +32,6 @@ function discoverQuery(seen) {
     if (!MISSING_COLS.boost) q = q.order("boost", { ascending: false, nullsFirst: false });
   }
   q = q.order("created_at", { ascending: false });
-  if ($("f-gender").value) q = q.eq("gender", $("f-gender").value);
   var amin = parseInt($("f-min").value, 10), amax = parseInt($("f-max").value, 10);
   if (amin > 18) q = q.lte("birthdate", dateYearsAgo(amin));
   if (amax < 99) q = q.gt("birthdate", dateYearsAgo(amax + 1));
@@ -128,7 +131,7 @@ function loadFilters() {
   try {
     var f = JSON.parse(localStorage.getItem("filters") || "null");
     if (f) {
-      $("f-min").value = f.min || 18; $("f-max").value = f.max || 99; $("f-gender").value = f.gender || "";
+      $("f-min").value = f.min || 18; $("f-max").value = f.max || 99; $("f-gender").value = "";
       $("f-country").value = f.country || ""; $("f-origin").value = f.origin || ""; $("f-intent").value = f.intent || ""; $("f-lang").value = f.lang || "";
       $("f-sort").value = f.sort || "recent";
     }
