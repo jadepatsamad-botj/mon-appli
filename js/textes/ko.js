@@ -553,5 +553,6 @@ I18N.ko = {
   lpq_ax_J: "계획형",
   lpq_ax_P: "즉흥형",
   lpq_axes_t: "나의 성향",
-  lpq_use: "이 캐릭터로 선택"
+  lpq_use: "이 캐릭터로 선택",
+  add_lang: "+ 언어 추가", remove_lang: "이 언어 삭제", city_ph: "도시 이름을 입력하세요"
 };

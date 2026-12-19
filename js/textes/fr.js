@@ -493,5 +493,6 @@ I18N.fr = {
   lpq_ax_J: "Organisé",
   lpq_ax_P: "Spontané",
   lpq_axes_t: "Vos tendances",
-  lpq_use: "Choisir ce personnage"
+  lpq_use: "Choisir ce personnage",
+  add_lang: "+ Ajouter une langue", remove_lang: "Retirer cette langue", city_ph: "Commencez à taper votre ville"
 };

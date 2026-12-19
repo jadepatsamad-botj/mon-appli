@@ -493,5 +493,6 @@ I18N.zh = {
   lpq_ax_J: "有条理",
   lpq_ax_P: "随性",
   lpq_axes_t: "你的倾向",
-  lpq_use: "选择这个角色"
+  lpq_use: "选择这个角色",
+  add_lang: "+ 添加语言", remove_lang: "删除此语言", city_ph: "开始输入您的城市"
 };

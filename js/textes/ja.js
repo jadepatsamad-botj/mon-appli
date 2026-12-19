@@ -553,5 +553,6 @@ I18N.ja = {
   lpq_ax_J: "計画派",
   lpq_ax_P: "臨機応変",
   lpq_axes_t: "あなたの傾向",
-  lpq_use: "このキャラクターにする"
+  lpq_use: "このキャラクターにする",
+  add_lang: "+ 言語を追加", remove_lang: "この言語を削除", city_ph: "都市名を入力してください"
 };

@@ -493,5 +493,6 @@ I18N.id = {
   lpq_ax_J: "Teratur",
   lpq_ax_P: "Spontan",
   lpq_axes_t: "Kecenderungan Anda",
-  lpq_use: "Pilih karakter ini"
+  lpq_use: "Pilih karakter ini",
+  add_lang: "+ Tambah bahasa", remove_lang: "Hapus bahasa ini", city_ph: "Mulai ketik kota Anda"
 };

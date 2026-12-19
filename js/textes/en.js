@@ -493,5 +493,6 @@ I18N.en = {
   lpq_ax_J: "Organized",
   lpq_ax_P: "Spontaneous",
   lpq_axes_t: "Your tendencies",
-  lpq_use: "Choose this character"
+  lpq_use: "Choose this character",
+  add_lang: "+ Add a language", remove_lang: "Remove this language", city_ph: "Start typing your city"
 };

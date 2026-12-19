@@ -553,5 +553,6 @@ I18N.ms = {
   lpq_ax_J: "Teratur",
   lpq_ax_P: "Spontan",
   lpq_axes_t: "Kecenderungan anda",
-  lpq_use: "Pilih watak ini"
+  lpq_use: "Pilih watak ini",
+  add_lang: "+ Tambah bahasa", remove_lang: "Buang bahasa ini", city_ph: "Mula taip bandar anda"
 };

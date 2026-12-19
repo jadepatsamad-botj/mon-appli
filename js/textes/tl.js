@@ -553,5 +553,6 @@ I18N.tl = {
   lpq_ax_J: "Organisado",
   lpq_ax_P: "Spontanyo",
   lpq_axes_t: "Ang iyong mga hilig",
-  lpq_use: "Piliin ang karakter na ito"
+  lpq_use: "Piliin ang karakter na ito",
+  add_lang: "+ Magdagdag ng wika", remove_lang: "Alisin ang wikang ito", city_ph: "Simulang i-type ang iyong lungsod"
 };

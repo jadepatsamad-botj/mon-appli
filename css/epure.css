@@ -178,3 +178,20 @@ body.app-on .mbti-quiz { background: var(--card); }
   body.app-on #tabbar { background: rgba(20, 19, 22, .95) !important; }
   body.app-on .ipic, body.app-on .photo, body.app-on .slot, body.app-on .arow img, body.app-on .view-photo, body.app-on .mrow img, body.app-on .mrow .mph { background: var(--card); }
 }
+
+/* Profil : choix en boutons, ville avec suggestions, langues en cases déroulantes */
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.pick-opt { width: auto; margin: 0; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; }
+.pick-opt:hover { border-color: var(--accent); }
+.pick-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
+.city-wrap { position: relative; }
+.city-sugg { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% - 8px); margin: 0; padding: 4px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.08); max-height: 260px; overflow-y: auto; }
+.city-opt { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; }
+.city-opt:hover, .city-opt[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+.city-sub { color: var(--muted, #8a8490); font-size: .85rem; }
+.spoken-rows { display: grid; gap: 8px; }
+.spoken-row { display: flex; gap: 8px; align-items: center; }
+.spoken-row select { flex: 1; margin: 0; }
+.spoken-x { width: 40px; height: 40px; flex: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.add-lang { width: auto; margin: 8px 0 14px; padding: 8px 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.add-lang:hover { text-decoration: underline; }
