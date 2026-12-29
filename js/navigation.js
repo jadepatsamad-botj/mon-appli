@@ -112,3 +112,16 @@ $("lang").addEventListener("change", function () {
   else if (!$("likes").hidden) loadLikes();
   else if (!$("events").hidden) { loadEvents(); loadNewStrip(); }
 });
+
+// Déconnecté sur l'écran de connexion : toujours la page d'accueil publique (jamais l'ancienne page)
+var _showSectionNav = showSection;
+showSection = function (name) {
+  var r = _showSectionNav.apply(this, arguments);
+  if (name === "auth" && !(currentUser && currentProfile)) {
+    updateNav("auth");
+    if (typeof bootDone === "function") bootDone();
+    // Un message à lire (erreur, compte supprimé…) : on ouvre la fenêtre de connexion pour qu'il se voie
+    setTimeout(function () { if ($("msg").textContent.trim() && !$("auth").hidden) document.body.classList.add("auth-open"); }, 0);
+  }
+  return r;
+};
