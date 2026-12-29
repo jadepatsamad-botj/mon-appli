@@ -1,0 +1,20 @@
+{
+  "appId": "app.jadedating.jade",
+  "appName": "Jade",
+  "webDir": "www",
+  "backgroundColor": "#5b5d92",
+  "server": {
+    "url": "https://jadedating.app/?app=ios",
+    "errorPath": "index.html",
+    "allowNavigation": [
+      "jadedating.app",
+      "*.jadedating.app",
+      "*.supabase.co"
+    ]
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#5b5d92",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

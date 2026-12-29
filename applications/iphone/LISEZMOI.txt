@@ -1,0 +1,9 @@
+JADE — APPLICATION IPHONE (projet Xcode)
+
+1. Double-cliquez sur ce fichier .zip pour le décompresser.
+2. Ouvrez le dossier ios > App, puis double-cliquez sur « App.xcodeproj » : Xcode s'ouvre.
+3. Attendez que Xcode finisse « Resolving Package Graph » (en haut, 1 à 3 minutes, il télécharge Capacitor).
+4. En haut, choisissez un iPhone (par exemple « iPhone 16 ») puis cliquez sur le bouton ▶ pour lancer Jade dans le simulateur.
+
+L'application ouvre https://jadedating.app : toute modification du site apparaît aussi dans l'application, sans la republier.
+Identifiant de l'application (Bundle ID) : app.jadedating.jade
