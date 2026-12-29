@@ -816,3 +816,9 @@ create policy "profils : seulement ceux qu'on cherche" on public.profiles
     or (gender = public.jade_my_looking_for() and looking_for = public.jade_my_gender())
     or public.jade_linked(id)
   );
+
+-- ========== Photos privées : chacun ne liste que ses propres photos ==========
+drop policy if exists "Photos visibles" on storage.objects;
+drop policy if exists "Photos : lister les siennes" on storage.objects;
+create policy "Photos : lister les siennes" on storage.objects for select to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = (auth.uid())::text);
