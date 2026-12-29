@@ -496,5 +496,6 @@ I18N.zh = {
   lpq_use: "选择这个角色",
   add_lang: "+ 添加语言", remove_lang: "删除此语言", city_ph: "开始输入您的城市",
   delete_word: "DELETE", delete_type: "请在下方输入 {w} 以确认：", delete_word_bad: "账户未删除：需要输入 {w}。",
-  b_day: "日", b_month: "月", b_year: "年"
+  b_day: "日", b_month: "月", b_year: "年",
+  photo_main: "主照片", photo_left: "照片前移", photo_right: "照片后移", photo_order_hint: "点击 ‹ 或 › 调整顺序。第一张照片是您的主照片。"
 };

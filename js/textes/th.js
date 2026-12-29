@@ -496,5 +496,6 @@ I18N.th = {
   lpq_use: "เลือกตัวการ์ตูนนี้",
   add_lang: "+ เพิ่มภาษา", remove_lang: "ลบภาษานี้", city_ph: "เริ่มพิมพ์ชื่อเมืองของคุณ",
   delete_word: "DELETE", delete_type: "เพื่อยืนยัน พิมพ์ {w} ด้านล่าง:", delete_word_bad: "ยังไม่ได้ลบบัญชี: ต้องพิมพ์ {w}",
-  b_day: "วัน", b_month: "เดือน", b_year: "ปี"
+  b_day: "วัน", b_month: "เดือน", b_year: "ปี",
+  photo_main: "หลัก", photo_left: "เลื่อนรูปไปข้างหน้า", photo_right: "เลื่อนรูปไปข้างหลัง", photo_order_hint: "แตะ ‹ หรือ › เพื่อเปลี่ยนลำดับ รูปแรกคือรูปหลักของคุณ"
 };

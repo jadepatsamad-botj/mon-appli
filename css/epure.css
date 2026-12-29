@@ -203,3 +203,12 @@ body.app-on .mbti-quiz { background: var(--card); }
 .birth-3 { display: grid; grid-template-columns: 1fr 1.7fr 1.3fr; gap: 8px; margin-bottom: 14px; }
 .birth-3 select { margin: 0; min-width: 0; }
 .birth-src { display: none !important; }
+
+/* Photos du profil : changer l'ordre */
+.slot-main { position: absolute; left: 4px; top: 4px; z-index: 2; width: 22px; height: 22px; line-height: 22px; text-align: center; padding: 0; border-radius: 999px; background: var(--accent); color: var(--accent-fg, #fff); font-size: .65rem; font-weight: 600; pointer-events: none; }
+.slot-move { position: absolute; left: 0; right: 0; bottom: 4px; z-index: 2; display: flex; justify-content: space-between; padding: 0 4px; pointer-events: none; }
+.slot-move button { pointer-events: auto; width: 26px; height: 26px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 1.1rem; line-height: 26px; cursor: pointer; }
+.slot-move .mv-r { margin-left: auto; }
+.slot .x { z-index: 2; }
+.slot.dragging { opacity: .4; }
+.slot.drop { outline: 2px solid var(--accent); outline-offset: 2px; }

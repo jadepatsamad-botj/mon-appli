@@ -53,7 +53,8 @@ $("pform").addEventListener("submit", async function (e) {
         var path = slotPath(i);
         var up = await db.storage.from("photos").upload(path, s.file, { upsert: true, contentType: s.file.type });
         if (up.error) throw up.error;
-        s.path = path;
+        if (s.path && s.path !== path) removedPaths.push(s.path); // l'ancienne photo remplacée sera supprimée
+        s.path = path; s.file = null;
       }
     }
     var paths = slots.filter(function (s) { return s.path; }).map(function (s) { return s.path; });

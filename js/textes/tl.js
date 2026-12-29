@@ -556,5 +556,6 @@ I18N.tl = {
   lpq_use: "Piliin ang karakter na ito",
   add_lang: "+ Magdagdag ng wika", remove_lang: "Alisin ang wikang ito", city_ph: "Simulang i-type ang iyong lungsod",
   delete_word: "DELETE", delete_type: "Para kumpirmahin, i-type ang {w} sa ibaba:", delete_word_bad: "Hindi nabura ang account: kailangang i-type ang {w}.",
-  b_day: "Araw", b_month: "Buwan", b_year: "Taon"
+  b_day: "Araw", b_month: "Buwan", b_year: "Taon",
+  photo_main: "Pangunahin", photo_left: "Iusog pauna ang larawan", photo_right: "Iusog pahuli ang larawan", photo_order_hint: "Pindutin ang ‹ o › para baguhin ang ayos. Ang unang larawan ang iyong pangunahing larawan."
 };

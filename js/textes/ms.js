@@ -556,5 +556,6 @@ I18N.ms = {
   lpq_use: "Pilih watak ini",
   add_lang: "+ Tambah bahasa", remove_lang: "Buang bahasa ini", city_ph: "Mula taip bandar anda",
   delete_word: "DELETE", delete_type: "Untuk mengesahkan, taip {w} di bawah:", delete_word_bad: "Akaun tidak dipadam: anda perlu menaip {w}.",
-  b_day: "Hari", b_month: "Bulan", b_year: "Tahun"
+  b_day: "Hari", b_month: "Bulan", b_year: "Tahun",
+  photo_main: "Utama", photo_left: "Alih foto ke depan", photo_right: "Alih foto ke belakang", photo_order_hint: "Ketik ‹ atau › untuk menukar susunan. Foto pertama ialah foto utama anda."
 };

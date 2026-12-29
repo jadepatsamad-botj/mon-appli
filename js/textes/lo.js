@@ -556,5 +556,6 @@ I18N.lo = {
   lpq_use: "ເລືອກຕົວລະຄອນນີ້",
   add_lang: "+ ເພີ່ມພາສາ", remove_lang: "ລຶບພາສານີ້", city_ph: "ເລີ່ມພິມຊື່ເມືອງຂອງທ່ານ",
   delete_word: "DELETE", delete_type: "ເພື່ອຢືນຢັນ, ພິມ {w} ຂ້າງລຸ່ມ:", delete_word_bad: "ບັນຊີບໍ່ໄດ້ຖືກລຶບ: ຕ້ອງພິມ {w}.",
-  b_day: "ວັນ", b_month: "ເດືອນ", b_year: "ປີ"
+  b_day: "ວັນ", b_month: "ເດືອນ", b_year: "ປີ",
+  photo_main: "ຫຼັກ", photo_left: "ເລື່ອນຮູບໄປໜ້າ", photo_right: "ເລື່ອນຮູບໄປຫຼັງ", photo_order_hint: "ແຕະ ‹ ຫຼື › ເພື່ອປ່ຽນລຳດັບ. ຮູບທຳອິດແມ່ນຮູບຫຼັກຂອງທ່ານ."
 };
