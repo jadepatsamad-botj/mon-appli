@@ -494,5 +494,6 @@ I18N.en = {
   lpq_ax_P: "Spontaneous",
   lpq_axes_t: "Your tendencies",
   lpq_use: "Choose this character",
-  add_lang: "+ Add a language", remove_lang: "Remove this language", city_ph: "Start typing your city"
+  add_lang: "+ Add a language", remove_lang: "Remove this language", city_ph: "Start typing your city",
+  delete_word: "DELETE", delete_type: "To confirm, type {w} below:", delete_word_bad: "Account not deleted: you needed to type {w}."
 };

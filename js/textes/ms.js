@@ -554,5 +554,6 @@ I18N.ms = {
   lpq_ax_P: "Spontan",
   lpq_axes_t: "Kecenderungan anda",
   lpq_use: "Pilih watak ini",
-  add_lang: "+ Tambah bahasa", remove_lang: "Buang bahasa ini", city_ph: "Mula taip bandar anda"
+  add_lang: "+ Tambah bahasa", remove_lang: "Buang bahasa ini", city_ph: "Mula taip bandar anda",
+  delete_word: "DELETE", delete_type: "Untuk mengesahkan, taip {w} di bawah:", delete_word_bad: "Akaun tidak dipadam: anda perlu menaip {w}."
 };

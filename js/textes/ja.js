@@ -554,5 +554,6 @@ I18N.ja = {
   lpq_ax_P: "臨機応変",
   lpq_axes_t: "あなたの傾向",
   lpq_use: "このキャラクターにする",
-  add_lang: "+ 言語を追加", remove_lang: "この言語を削除", city_ph: "都市名を入力してください"
+  add_lang: "+ 言語を追加", remove_lang: "この言語を削除", city_ph: "都市名を入力してください",
+  delete_word: "DELETE", delete_type: "確認のため、下に {w} と入力してください：", delete_word_bad: "アカウントは削除されていません：{w} と入力する必要があります。"
 };

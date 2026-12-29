@@ -494,5 +494,6 @@ I18N.id = {
   lpq_ax_P: "Spontan",
   lpq_axes_t: "Kecenderungan Anda",
   lpq_use: "Pilih karakter ini",
-  add_lang: "+ Tambah bahasa", remove_lang: "Hapus bahasa ini", city_ph: "Mulai ketik kota Anda"
+  add_lang: "+ Tambah bahasa", remove_lang: "Hapus bahasa ini", city_ph: "Mulai ketik kota Anda",
+  delete_word: "DELETE", delete_type: "Untuk konfirmasi, ketik {w} di bawah:", delete_word_bad: "Akun tidak dihapus: Anda harus mengetik {w}."
 };

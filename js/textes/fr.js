@@ -494,5 +494,6 @@ I18N.fr = {
   lpq_ax_P: "Spontané",
   lpq_axes_t: "Vos tendances",
   lpq_use: "Choisir ce personnage",
-  add_lang: "+ Ajouter une langue", remove_lang: "Retirer cette langue", city_ph: "Commencez à taper votre ville"
+  add_lang: "+ Ajouter une langue", remove_lang: "Retirer cette langue", city_ph: "Commencez à taper votre ville",
+  delete_word: "SUPPRIMER", delete_type: "Pour confirmer, écrivez {w} ci-dessous :", delete_word_bad: "Compte non supprimé : il fallait écrire {w}."
 };

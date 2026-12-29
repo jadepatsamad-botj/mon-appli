@@ -7,7 +7,11 @@ $("safety-back").onclick = function () { showSection("home"); };
 $("logout").onclick = async function () { await db.auth.signOut(); show(null); setMode("login"); };
 
 $("delete-account").onclick = async function () {
-  if (!confirm(t("delete_confirm"))) return;
+  // Il faut écrire le mot SUPPRIMER (ou DELETE) pour éviter une suppression par erreur
+  var word = t("delete_word"), typed = prompt(t("delete_confirm") + "\n\n" + t("delete_type", { w: word }));
+  if (typed === null) return;
+  typed = typed.trim().toUpperCase();
+  if (typed !== word.toUpperCase() && typed !== "SUPPRIMER" && typed !== "DELETE") { say($("hmsg"), t("delete_word_bad", { w: word }), "err"); return; }
   var hmsg = $("hmsg"); say(hmsg, t("deleting"), "");
   try {
     var uid = currentUser.id, buckets = ["photos", "verifications"];
