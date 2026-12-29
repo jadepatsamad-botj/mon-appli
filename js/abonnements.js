@@ -34,6 +34,7 @@ function applyGating() {
   $("go-concierge").hidden = lv < 3;
 }
 function openPremium() {
+  if (typeof isStoreApp === "function" && isStoreApp()) return; // pas d'achat dans les applications des stores
   var p = currentProfile, plan = paidPlan(p), st = $("premium-status");
   Array.prototype.forEach.call(document.querySelectorAll("#premium .plan"), function (card) {
     var k = card.getAttribute("data-plan");

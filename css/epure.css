@@ -212,3 +212,7 @@ body.app-on .mbti-quiz { background: var(--card); }
 .slot .x { z-index: 2; }
 .slot.dragging { opacity: .4; }
 .slot.drop { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Application Google Play / App Store : pas de boutons d'abonnement */
+html.store-app #top-upgrade, html.store-app #go-premium, html.store-app .plans, html.store-app [data-plan] { display: none !important; }
+html.store-app .locked button { display: none !important; }
