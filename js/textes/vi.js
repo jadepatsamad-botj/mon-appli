@@ -497,5 +497,6 @@ I18N.vi = {
   add_lang: "+ Thêm ngôn ngữ", remove_lang: "Xóa ngôn ngữ này", city_ph: "Bắt đầu nhập thành phố của bạn",
   delete_word: "DELETE", delete_type: "Để xác nhận, hãy nhập {w} bên dưới:", delete_word_bad: "Tài khoản chưa bị xóa: bạn cần nhập {w}.",
   b_day: "Ngày", b_month: "Tháng", b_year: "Năm",
-  photo_main: "Chính", photo_left: "Đưa ảnh lên trước", photo_right: "Đưa ảnh ra sau", photo_order_hint: "Chạm ‹ hoặc › để đổi thứ tự. Ảnh đầu tiên là ảnh chính của bạn."
+  photo_main: "Chính", photo_left: "Đưa ảnh lên trước", photo_right: "Đưa ảnh ra sau", photo_order_hint: "Chạm ‹ hoặc › để đổi thứ tự. Ảnh đầu tiên là ảnh chính của bạn.",
+  email_notif_label: "Nhận email khi tôi nhận được lượt thích hoặc tin nhắn", email_notif_on: "Đã bật email thông báo.", email_notif_off: "Đã tắt email thông báo."
 };

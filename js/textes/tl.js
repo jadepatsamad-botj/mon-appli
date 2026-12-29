@@ -557,5 +557,6 @@ I18N.tl = {
   add_lang: "+ Magdagdag ng wika", remove_lang: "Alisin ang wikang ito", city_ph: "Simulang i-type ang iyong lungsod",
   delete_word: "DELETE", delete_type: "Para kumpirmahin, i-type ang {w} sa ibaba:", delete_word_bad: "Hindi nabura ang account: kailangang i-type ang {w}.",
   b_day: "Araw", b_month: "Buwan", b_year: "Taon",
-  photo_main: "Pangunahin", photo_left: "Iusog pauna ang larawan", photo_right: "Iusog pahuli ang larawan", photo_order_hint: "Pindutin ang ‹ o › para baguhin ang ayos. Ang unang larawan ang iyong pangunahing larawan."
+  photo_main: "Pangunahin", photo_left: "Iusog pauna ang larawan", photo_right: "Iusog pahuli ang larawan", photo_order_hint: "Pindutin ang ‹ o › para baguhin ang ayos. Ang unang larawan ang iyong pangunahing larawan.",
+  email_notif_label: "Makatanggap ng email kapag may like o mensahe ako", email_notif_on: "Naka-on ang mga notification email.", email_notif_off: "Naka-off ang mga notification email."
 };

@@ -497,5 +497,6 @@ I18N.zh = {
   add_lang: "+ 添加语言", remove_lang: "删除此语言", city_ph: "开始输入您的城市",
   delete_word: "DELETE", delete_type: "请在下方输入 {w} 以确认：", delete_word_bad: "账户未删除：需要输入 {w}。",
   b_day: "日", b_month: "月", b_year: "年",
-  photo_main: "主照片", photo_left: "照片前移", photo_right: "照片后移", photo_order_hint: "点击 ‹ 或 › 调整顺序。第一张照片是您的主照片。"
+  photo_main: "主照片", photo_left: "照片前移", photo_right: "照片后移", photo_order_hint: "点击 ‹ 或 › 调整顺序。第一张照片是您的主照片。",
+  email_notif_label: "收到喜欢或消息时给我发邮件", email_notif_on: "已开启邮件通知。", email_notif_off: "已关闭邮件通知。"
 };

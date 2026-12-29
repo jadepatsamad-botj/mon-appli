@@ -18,6 +18,7 @@ $("forgot").onclick = async function () {
 };
 function openSettings(note) {
   $("pause").checked = !!(currentProfile && currentProfile.hidden);
+  $("email-notif").checked = !(currentProfile && currentProfile.email_notif === false);
   $("newpw").value = "";
   say($("smsg"), note || "", note ? "ok" : "");
   showSection("settings");
@@ -49,6 +50,13 @@ $("pause").onchange = async function () {
   if (r.error) { $("pause").checked = !on; return say($("smsg"), r.error.message, "err"); }
   currentProfile = r.data;
   say($("smsg"), t(on ? "pause_on" : "pause_off"), "ok");
+};
+$("email-notif").onchange = async function () {
+  var on = $("email-notif").checked;
+  var r = await db.from("profiles").update({ email_notif: on }).eq("id", currentUser.id).select().single();
+  if (r.error) { $("email-notif").checked = !on; return say($("smsg"), r.error.message, "err"); }
+  currentProfile = r.data;
+  say($("smsg"), t(on ? "email_notif_on" : "email_notif_off"), "ok");
 };
 $("change-pw").onclick = async function () {
   var pw = $("newpw").value;

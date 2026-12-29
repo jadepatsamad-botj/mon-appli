@@ -557,5 +557,6 @@ I18N.lo = {
   add_lang: "+ ເພີ່ມພາສາ", remove_lang: "ລຶບພາສານີ້", city_ph: "ເລີ່ມພິມຊື່ເມືອງຂອງທ່ານ",
   delete_word: "DELETE", delete_type: "ເພື່ອຢືນຢັນ, ພິມ {w} ຂ້າງລຸ່ມ:", delete_word_bad: "ບັນຊີບໍ່ໄດ້ຖືກລຶບ: ຕ້ອງພິມ {w}.",
   b_day: "ວັນ", b_month: "ເດືອນ", b_year: "ປີ",
-  photo_main: "ຫຼັກ", photo_left: "ເລື່ອນຮູບໄປໜ້າ", photo_right: "ເລື່ອນຮູບໄປຫຼັງ", photo_order_hint: "ແຕະ ‹ ຫຼື › ເພື່ອປ່ຽນລຳດັບ. ຮູບທຳອິດແມ່ນຮູບຫຼັກຂອງທ່ານ."
+  photo_main: "ຫຼັກ", photo_left: "ເລື່ອນຮູບໄປໜ້າ", photo_right: "ເລື່ອນຮູບໄປຫຼັງ", photo_order_hint: "ແຕະ ‹ ຫຼື › ເພື່ອປ່ຽນລຳດັບ. ຮູບທຳອິດແມ່ນຮູບຫຼັກຂອງທ່ານ.",
+  email_notif_label: "ຮັບອີເມວເມື່ອໄດ້ຮັບໄລກ໌ ຫຼື ຂໍ້ຄວາມ", email_notif_on: "ເປີດອີເມວແຈ້ງເຕືອນແລ້ວ.", email_notif_off: "ປິດອີເມວແຈ້ງເຕືອນແລ້ວ."
 };

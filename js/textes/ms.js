@@ -557,5 +557,6 @@ I18N.ms = {
   add_lang: "+ Tambah bahasa", remove_lang: "Buang bahasa ini", city_ph: "Mula taip bandar anda",
   delete_word: "DELETE", delete_type: "Untuk mengesahkan, taip {w} di bawah:", delete_word_bad: "Akaun tidak dipadam: anda perlu menaip {w}.",
   b_day: "Hari", b_month: "Bulan", b_year: "Tahun",
-  photo_main: "Utama", photo_left: "Alih foto ke depan", photo_right: "Alih foto ke belakang", photo_order_hint: "Ketik ‹ atau › untuk menukar susunan. Foto pertama ialah foto utama anda."
+  photo_main: "Utama", photo_left: "Alih foto ke depan", photo_right: "Alih foto ke belakang", photo_order_hint: "Ketik ‹ atau › untuk menukar susunan. Foto pertama ialah foto utama anda.",
+  email_notif_label: "Terima e-mel apabila saya menerima suka atau mesej", email_notif_on: "E-mel pemberitahuan dihidupkan.", email_notif_off: "E-mel pemberitahuan dimatikan."
 };

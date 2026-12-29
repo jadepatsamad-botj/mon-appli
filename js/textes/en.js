@@ -497,5 +497,6 @@ I18N.en = {
   add_lang: "+ Add a language", remove_lang: "Remove this language", city_ph: "Start typing your city",
   delete_word: "DELETE", delete_type: "To confirm, type {w} below:", delete_word_bad: "Account not deleted: you needed to type {w}.",
   b_day: "Day", b_month: "Month", b_year: "Year",
-  photo_main: "Main", photo_left: "Move photo earlier", photo_right: "Move photo later", photo_order_hint: "Tap ‹ or › to change the order. The first photo (★) is your main photo."
+  photo_main: "Main", photo_left: "Move photo earlier", photo_right: "Move photo later", photo_order_hint: "Tap ‹ or › to change the order. The first photo (★) is your main photo.",
+  email_notif_label: "Get an email when I receive a like or a message", email_notif_on: "Notification emails turned on.", email_notif_off: "Notification emails turned off."
 };

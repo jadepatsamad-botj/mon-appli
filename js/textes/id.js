@@ -497,5 +497,6 @@ I18N.id = {
   add_lang: "+ Tambah bahasa", remove_lang: "Hapus bahasa ini", city_ph: "Mulai ketik kota Anda",
   delete_word: "DELETE", delete_type: "Untuk konfirmasi, ketik {w} di bawah:", delete_word_bad: "Akun tidak dihapus: Anda harus mengetik {w}.",
   b_day: "Hari", b_month: "Bulan", b_year: "Tahun",
-  photo_main: "Utama", photo_left: "Majukan foto", photo_right: "Mundurkan foto", photo_order_hint: "Ketuk ‹ atau › untuk mengubah urutan. Foto pertama adalah foto utama Anda."
+  photo_main: "Utama", photo_left: "Majukan foto", photo_right: "Mundurkan foto", photo_order_hint: "Ketuk ‹ atau › untuk mengubah urutan. Foto pertama adalah foto utama Anda.",
+  email_notif_label: "Terima email saat saya mendapat like atau pesan", email_notif_on: "Email notifikasi diaktifkan.", email_notif_off: "Email notifikasi dimatikan."
 };

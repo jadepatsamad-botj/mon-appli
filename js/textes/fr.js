@@ -497,5 +497,6 @@ I18N.fr = {
   add_lang: "+ Ajouter une langue", remove_lang: "Retirer cette langue", city_ph: "Commencez à taper votre ville",
   delete_word: "SUPPRIMER", delete_type: "Pour confirmer, écrivez {w} ci-dessous :", delete_word_bad: "Compte non supprimé : il fallait écrire {w}.",
   b_day: "Jour", b_month: "Mois", b_year: "Année",
-  photo_main: "Principale", photo_left: "Avancer la photo", photo_right: "Reculer la photo", photo_order_hint: "Touchez ‹ ou › pour changer l'ordre. La première photo (★) est votre photo principale."
+  photo_main: "Principale", photo_left: "Avancer la photo", photo_right: "Reculer la photo", photo_order_hint: "Touchez ‹ ou › pour changer l'ordre. La première photo (★) est votre photo principale.",
+  email_notif_label: "Recevoir un e-mail quand je reçois un like ou un message", email_notif_on: "E-mails de notification activés.", email_notif_off: "E-mails de notification coupés."
 };

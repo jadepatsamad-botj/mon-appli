@@ -557,5 +557,6 @@ I18N.ko = {
   add_lang: "+ 언어 추가", remove_lang: "이 언어 삭제", city_ph: "도시 이름을 입력하세요",
   delete_word: "DELETE", delete_type: "확인하려면 아래에 {w}를 입력하세요:", delete_word_bad: "계정이 삭제되지 않았습니다: {w}를 입력해야 합니다.",
   b_day: "일", b_month: "월", b_year: "년",
-  photo_main: "대표", photo_left: "사진 앞으로", photo_right: "사진 뒤로", photo_order_hint: "‹ 또는 ›를 눌러 순서를 바꾸세요. 첫 번째 사진이 대표 사진입니다."
+  photo_main: "대표", photo_left: "사진 앞으로", photo_right: "사진 뒤로", photo_order_hint: "‹ 또는 ›를 눌러 순서를 바꾸세요. 첫 번째 사진이 대표 사진입니다.",
+  email_notif_label: "좋아요나 메시지를 받으면 이메일 받기", email_notif_on: "알림 이메일을 켰습니다.", email_notif_off: "알림 이메일을 껐습니다."
 };
