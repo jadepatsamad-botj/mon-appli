@@ -555,5 +555,6 @@ I18N.km = {
   lpq_axes_t: "និន្នាការរបស់អ្នក",
   lpq_use: "ជ្រើសតួអង្គនេះ",
   add_lang: "+ បន្ថែមភាសា", remove_lang: "លុបភាសានេះ", city_ph: "ចាប់ផ្ដើមវាយឈ្មោះទីក្រុងរបស់អ្នក",
-  delete_word: "DELETE", delete_type: "ដើម្បីបញ្ជាក់ សូមវាយ {w} ខាងក្រោម៖", delete_word_bad: "គណនីមិនត្រូវបានលុបទេ៖ ត្រូវវាយ {w}។"
+  delete_word: "DELETE", delete_type: "ដើម្បីបញ្ជាក់ សូមវាយ {w} ខាងក្រោម៖", delete_word_bad: "គណនីមិនត្រូវបានលុបទេ៖ ត្រូវវាយ {w}។",
+  b_day: "ថ្ងៃ", b_month: "ខែ", b_year: "ឆ្នាំ"
 };

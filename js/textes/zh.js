@@ -495,5 +495,6 @@ I18N.zh = {
   lpq_axes_t: "你的倾向",
   lpq_use: "选择这个角色",
   add_lang: "+ 添加语言", remove_lang: "删除此语言", city_ph: "开始输入您的城市",
-  delete_word: "DELETE", delete_type: "请在下方输入 {w} 以确认：", delete_word_bad: "账户未删除：需要输入 {w}。"
+  delete_word: "DELETE", delete_type: "请在下方输入 {w} 以确认：", delete_word_bad: "账户未删除：需要输入 {w}。",
+  b_day: "日", b_month: "月", b_year: "年"
 };

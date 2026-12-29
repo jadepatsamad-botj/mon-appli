@@ -555,5 +555,6 @@ I18N.tl = {
   lpq_axes_t: "Ang iyong mga hilig",
   lpq_use: "Piliin ang karakter na ito",
   add_lang: "+ Magdagdag ng wika", remove_lang: "Alisin ang wikang ito", city_ph: "Simulang i-type ang iyong lungsod",
-  delete_word: "DELETE", delete_type: "Para kumpirmahin, i-type ang {w} sa ibaba:", delete_word_bad: "Hindi nabura ang account: kailangang i-type ang {w}."
+  delete_word: "DELETE", delete_type: "Para kumpirmahin, i-type ang {w} sa ibaba:", delete_word_bad: "Hindi nabura ang account: kailangang i-type ang {w}.",
+  b_day: "Araw", b_month: "Buwan", b_year: "Taon"
 };

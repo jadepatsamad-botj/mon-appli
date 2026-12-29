@@ -495,5 +495,6 @@ I18N.th = {
   lpq_axes_t: "แนวโน้มของคุณ",
   lpq_use: "เลือกตัวการ์ตูนนี้",
   add_lang: "+ เพิ่มภาษา", remove_lang: "ลบภาษานี้", city_ph: "เริ่มพิมพ์ชื่อเมืองของคุณ",
-  delete_word: "DELETE", delete_type: "เพื่อยืนยัน พิมพ์ {w} ด้านล่าง:", delete_word_bad: "ยังไม่ได้ลบบัญชี: ต้องพิมพ์ {w}"
+  delete_word: "DELETE", delete_type: "เพื่อยืนยัน พิมพ์ {w} ด้านล่าง:", delete_word_bad: "ยังไม่ได้ลบบัญชี: ต้องพิมพ์ {w}",
+  b_day: "วัน", b_month: "เดือน", b_year: "ปี"
 };

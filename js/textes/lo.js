@@ -555,5 +555,6 @@ I18N.lo = {
   lpq_axes_t: "ແນວໂນ້ມຂອງທ່ານ",
   lpq_use: "ເລືອກຕົວລະຄອນນີ້",
   add_lang: "+ ເພີ່ມພາສາ", remove_lang: "ລຶບພາສານີ້", city_ph: "ເລີ່ມພິມຊື່ເມືອງຂອງທ່ານ",
-  delete_word: "DELETE", delete_type: "ເພື່ອຢືນຢັນ, ພິມ {w} ຂ້າງລຸ່ມ:", delete_word_bad: "ບັນຊີບໍ່ໄດ້ຖືກລຶບ: ຕ້ອງພິມ {w}."
+  delete_word: "DELETE", delete_type: "ເພື່ອຢືນຢັນ, ພິມ {w} ຂ້າງລຸ່ມ:", delete_word_bad: "ບັນຊີບໍ່ໄດ້ຖືກລຶບ: ຕ້ອງພິມ {w}.",
+  b_day: "ວັນ", b_month: "ເດືອນ", b_year: "ປີ"
 };

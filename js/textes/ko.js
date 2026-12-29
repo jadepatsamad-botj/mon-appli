@@ -555,5 +555,6 @@ I18N.ko = {
   lpq_axes_t: "나의 성향",
   lpq_use: "이 캐릭터로 선택",
   add_lang: "+ 언어 추가", remove_lang: "이 언어 삭제", city_ph: "도시 이름을 입력하세요",
-  delete_word: "DELETE", delete_type: "확인하려면 아래에 {w}를 입력하세요:", delete_word_bad: "계정이 삭제되지 않았습니다: {w}를 입력해야 합니다."
+  delete_word: "DELETE", delete_type: "확인하려면 아래에 {w}를 입력하세요:", delete_word_bad: "계정이 삭제되지 않았습니다: {w}를 입력해야 합니다.",
+  b_day: "일", b_month: "월", b_year: "년"
 };

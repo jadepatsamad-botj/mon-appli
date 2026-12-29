@@ -495,5 +495,6 @@ I18N.vi = {
   lpq_axes_t: "Xu hướng của bạn",
   lpq_use: "Chọn nhân vật này",
   add_lang: "+ Thêm ngôn ngữ", remove_lang: "Xóa ngôn ngữ này", city_ph: "Bắt đầu nhập thành phố của bạn",
-  delete_word: "DELETE", delete_type: "Để xác nhận, hãy nhập {w} bên dưới:", delete_word_bad: "Tài khoản chưa bị xóa: bạn cần nhập {w}."
+  delete_word: "DELETE", delete_type: "Để xác nhận, hãy nhập {w} bên dưới:", delete_word_bad: "Tài khoản chưa bị xóa: bạn cần nhập {w}.",
+  b_day: "Ngày", b_month: "Tháng", b_year: "Năm"
 };
