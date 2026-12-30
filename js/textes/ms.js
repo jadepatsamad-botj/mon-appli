@@ -579,5 +579,17 @@ I18N.ms = {
   side_interests: "Minat",
   side_about: "Tentang",
   side_info: "Maklumat {n}",
-  acct_restored: "Selamat kembali! Pemadaman akaun dibatalkan: profil anda aktif semula."
+  acct_restored: "Selamat kembali! Pemadaman akaun dibatalkan: profil anda aktif semula.",
+  f_title: "Penapis carian",
+  f_options: "Pilihan",
+  f_see_results: "Lihat keputusan",
+  back_top: "Kembali ke atas",
+  opt_verified: "Profil disahkan",
+  opt_online: "Dalam talian sekarang",
+  opt_new: "Ahli baharu",
+  opt_unseen: "Belum dilihat",
+  opt_seen: "Sudah dilihat",
+  opt_viewed_me: "Melihat profil saya",
+  opt_my_favs: "Dalam kegemaran saya",
+  opt_fav_me: "Menambah saya ke kegemaran"
 };

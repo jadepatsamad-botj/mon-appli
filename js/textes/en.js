@@ -519,5 +519,17 @@ I18N.en = {
   side_interests: "Interests",
   side_about: "About",
   side_info: "About {n}",
-  acct_restored: "Welcome back! Your account deletion has been cancelled: your profile is active again."
+  acct_restored: "Welcome back! Your account deletion has been cancelled: your profile is active again.",
+  f_title: "Search filters",
+  f_options: "Options",
+  f_see_results: "See results",
+  back_top: "Back to top",
+  opt_verified: "Verified profile",
+  opt_online: "Online now",
+  opt_new: "New members",
+  opt_unseen: "Not seen yet",
+  opt_seen: "Already seen",
+  opt_viewed_me: "Viewed my profile",
+  opt_my_favs: "In my favourites",
+  opt_fav_me: "Added me to favourites"
 };

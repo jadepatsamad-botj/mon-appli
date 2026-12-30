@@ -154,3 +154,59 @@ body.nav-on { grid-template-columns: minmax(0, 1fr); }
 .jade-toast[hidden] { display: none; }
 .jade-toast .jt-x { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
 @media (min-width: 1024px) { .jade-toast { bottom: 32px; } }
+
+/* ===== Recherche : options à cocher (partout) ===== */
+.f-title { display: none; }
+.f-opts-wrap { margin: 10px 0 14px; }
+.f-opts-t { font-weight: 700; margin-bottom: 8px; }
+.f-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.f-opts label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; cursor: pointer; line-height: 1.3; }
+.f-opts input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: #5b5d92; }
+.f-actions { display: grid; gap: 6px; }
+.to-top { position: fixed; left: 50%; top: 96px; transform: translateX(-50%); z-index: 44; border: 0; border-radius: 999px; padding: 12px 22px;
+  background: #2b2a3d; color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+.to-top[hidden] { display: none; }
+@media (max-width: 1023px) { .to-top { top: auto; bottom: calc(90px + env(safe-area-inset-bottom)); } }
+
+/* ===== Recherche sur ordinateur : filtres à gauche, grande grille à droite ===== */
+@media (min-width: 1024px) {
+  body.desk-nav main:has(> #feed:not([hidden])) { max-width: 1320px; }
+  body.desk-nav main > #feed { display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  body.desk-nav #feed > * { grid-column: 2; }
+  body.desk-nav #feed > #feed-filter-slot { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 100px; max-height: calc(100vh - 116px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  body.desk-nav #feed .filters, body.desk-nav #feed .filters:not([open]) { display: block !important; margin: 0; padding: 22px 22px 26px; border: 0; background: none; }
+  body.desk-nav #feed .filters > summary { display: none; }
+  body.desk-nav #feed .f-title { display: block; margin: 0 0 14px; font-family: var(--font-title); font-weight: 500; font-size: 1.7rem; line-height: 1.15; }
+  body.desk-nav #feed .f-actions { grid-template-columns: 1fr; gap: 8px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  body.desk-nav #feed .f-actions #f-apply { margin: 0; }
+  body.desk-nav #feed .f-actions #f-reset { margin: 0; padding: 11px 16px; width: 100%; background: none; font: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--fg); }
+  body.desk-nav #feed .f-opts-wrap { margin: 0 0 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  body.desk-nav #feed .f-opts { gap: 12px 12px; }
+  body.desk-nav #feed .srch-title, body.desk-nav #feed .srch-filter { display: none; }
+  body.desk-nav #feed .srch-head { justify-content: flex-end; margin-top: 0; }
+  body.desk-nav #feed .srch-sort { flex: 0 0 240px; }
+
+  /* Grandes cartes : photo en portrait, nom et boutons posés sur la photo */
+  body.desk-nav #feed .feed { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 20px; }
+  body.desk-nav #feed .fcard { aspect-ratio: 3 / 4; border: 0; border-radius: 18px; background: #2a2f3a; }
+  body.desk-nav #feed .fcard img, body.desk-nav #feed .fcard .fph { bottom: 0; height: 100%; border-radius: 18px; }
+  body.desk-nav #feed .fcard .fph { font-size: 5rem; }
+  body.desk-nav #feed .fcard::after { bottom: 0; border-radius: 18px; background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.25) 30%, rgba(0,0,0,0) 50%); }
+  body.desk-nav #feed .fcount { top: 14px; left: 14px; padding: 4px 10px; font-size: .85rem; }
+  body.desk-nav #feed .fnew { top: 14px; right: 14px; padding: 3px 9px; font-size: .78rem; }
+  body.desk-nav #feed .finfo { left: 18px; right: 132px; bottom: 18px; }
+  body.desk-nav #feed .fname { font-size: 1.5rem; }
+  body.desk-nav #feed .fname .cdot { width: 12px; height: 12px; }
+  body.desk-nav #feed .fcheck { width: 22px; height: 22px; font-size: .75rem; line-height: 22px; }
+  body.desk-nav #feed .fmeta { font-size: .95rem; margin-top: 4px; }
+  body.desk-nav #feed .fonline { font-size: .85rem; }
+  body.desk-nav #feed .fbtns { left: auto; right: 16px; bottom: 18px; height: auto; gap: 10px; border-top: 0; }
+  body.desk-nav #feed .fbtn { width: 50px; height: 50px; background: rgba(255,255,255,.2); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  body.desk-nav #feed .fbtn svg { width: 26px; height: 26px; stroke: #fff; }
+  body.desk-nav #feed .fbtn:hover { background: rgba(255,255,255,.32); }
+  body.desk-nav #feed .fbtn:hover svg { stroke: #fff; }
+  body.desk-nav #feed .fbtn.like.on { background: #fff; }
+  body.desk-nav #feed .fbtn.like.on svg { fill: #c4473a; stroke: #c4473a; }
+  body.desk-nav #feed #feed-more { max-width: 320px; margin: 24px auto 0; }
+}

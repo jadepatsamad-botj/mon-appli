@@ -519,5 +519,17 @@ I18N.zh = {
   side_interests: "兴趣爱好",
   side_about: "关于我",
   side_info: "{n} 的资料",
-  acct_restored: "欢迎回来！账户删除已取消，您的资料已重新启用。"
+  acct_restored: "欢迎回来！账户删除已取消，您的资料已重新启用。",
+  f_title: "搜索筛选",
+  f_options: "选项",
+  f_see_results: "查看结果",
+  back_top: "返回顶部",
+  opt_verified: "已认证",
+  opt_online: "当前在线",
+  opt_new: "新会员",
+  opt_unseen: "未看过",
+  opt_seen: "已看过",
+  opt_viewed_me: "看过我的资料",
+  opt_my_favs: "我的收藏",
+  opt_fav_me: "收藏了我"
 };

@@ -519,5 +519,17 @@ I18N.id = {
   side_interests: "Minat",
   side_about: "Tentang",
   side_info: "Info tentang {n}",
-  acct_restored: "Selamat datang kembali! Penghapusan akun dibatalkan: profil Anda aktif kembali."
+  acct_restored: "Selamat datang kembali! Penghapusan akun dibatalkan: profil Anda aktif kembali.",
+  f_title: "Filter pencarian",
+  f_options: "Opsi",
+  f_see_results: "Lihat hasil",
+  back_top: "Kembali ke atas",
+  opt_verified: "Profil terverifikasi",
+  opt_online: "Online sekarang",
+  opt_new: "Anggota baru",
+  opt_unseen: "Belum dilihat",
+  opt_seen: "Sudah dilihat",
+  opt_viewed_me: "Melihat profil saya",
+  opt_my_favs: "Di favorit saya",
+  opt_fav_me: "Menambahkan saya ke favorit"
 };

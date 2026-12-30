@@ -519,5 +519,17 @@ I18N.vi = {
   side_interests: "Sở thích",
   side_about: "Giới thiệu",
   side_info: "Thông tin về {n}",
-  acct_restored: "Chào mừng bạn trở lại! Yêu cầu xóa tài khoản đã được hủy: hồ sơ của bạn hoạt động trở lại."
+  acct_restored: "Chào mừng bạn trở lại! Yêu cầu xóa tài khoản đã được hủy: hồ sơ của bạn hoạt động trở lại.",
+  f_title: "Bộ lọc tìm kiếm",
+  f_options: "Tùy chọn",
+  f_see_results: "Xem kết quả",
+  back_top: "Lên đầu trang",
+  opt_verified: "Hồ sơ đã xác minh",
+  opt_online: "Đang trực tuyến",
+  opt_new: "Thành viên mới",
+  opt_unseen: "Chưa xem",
+  opt_seen: "Đã xem",
+  opt_viewed_me: "Đã xem hồ sơ của tôi",
+  opt_my_favs: "Trong mục yêu thích của tôi",
+  opt_fav_me: "Đã thêm tôi vào yêu thích"
 };

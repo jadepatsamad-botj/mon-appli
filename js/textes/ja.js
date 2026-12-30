@@ -579,5 +579,17 @@ I18N.ja = {
   side_interests: "趣味",
   side_about: "自己紹介",
   side_info: "{n}さんの情報",
-  acct_restored: "おかえりなさい！アカウントの削除は取り消され、プロフィールは再び有効になりました。"
+  acct_restored: "おかえりなさい！アカウントの削除は取り消され、プロフィールは再び有効になりました。",
+  f_title: "検索フィルター",
+  f_options: "オプション",
+  f_see_results: "結果を見る",
+  back_top: "ページの先頭へ",
+  opt_verified: "認証済み",
+  opt_online: "オンライン中",
+  opt_new: "新規メンバー",
+  opt_unseen: "未閲覧",
+  opt_seen: "閲覧済み",
+  opt_viewed_me: "私のプロフィールを見た人",
+  opt_my_favs: "お気に入り",
+  opt_fav_me: "私をお気に入りにした人"
 };

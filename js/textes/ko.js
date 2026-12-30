@@ -579,5 +579,17 @@ I18N.ko = {
   side_interests: "관심사",
   side_about: "소개",
   side_info: "{n}님의 정보",
-  acct_restored: "다시 오신 것을 환영해요! 계정 삭제가 취소되어 프로필이 다시 활성화되었습니다."
+  acct_restored: "다시 오신 것을 환영해요! 계정 삭제가 취소되어 프로필이 다시 활성화되었습니다.",
+  f_title: "검색 필터",
+  f_options: "옵션",
+  f_see_results: "결과 보기",
+  back_top: "맨 위로",
+  opt_verified: "인증된 프로필",
+  opt_online: "지금 온라인",
+  opt_new: "새 회원",
+  opt_unseen: "아직 안 봄",
+  opt_seen: "이미 봄",
+  opt_viewed_me: "내 프로필을 본 사람",
+  opt_my_favs: "내 즐겨찾기",
+  opt_fav_me: "나를 즐겨찾기한 사람"
 };

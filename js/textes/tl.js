@@ -579,5 +579,17 @@ I18N.tl = {
   side_interests: "Mga hilig",
   side_about: "Tungkol sa akin",
   side_info: "Impormasyon ni {n}",
-  acct_restored: "Maligayang pagbabalik! Kinansela ang pagbura ng account mo: aktibo na ulit ang profile mo."
+  acct_restored: "Maligayang pagbabalik! Kinansela ang pagbura ng account mo: aktibo na ulit ang profile mo.",
+  f_title: "Mga filter sa paghahanap",
+  f_options: "Mga opsyon",
+  f_see_results: "Tingnan ang resulta",
+  back_top: "Bumalik sa itaas",
+  opt_verified: "Beripikadong profile",
+  opt_online: "Online ngayon",
+  opt_new: "Mga bagong miyembro",
+  opt_unseen: "Hindi pa nakikita",
+  opt_seen: "Nakita na",
+  opt_viewed_me: "Tumingin sa profile ko",
+  opt_my_favs: "Nasa favorites ko",
+  opt_fav_me: "Idinagdag ako sa favorites"
 };

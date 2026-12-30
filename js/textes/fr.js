@@ -519,5 +519,17 @@ I18N.fr = {
   side_interests: "Centres d'intérêt",
   side_about: "À propos",
   side_info: "Infos sur {n}",
-  acct_restored: "Bon retour ! La suppression de votre compte est annulée : votre profil est de nouveau actif."
+  acct_restored: "Bon retour ! La suppression de votre compte est annulée : votre profil est de nouveau actif.",
+  f_title: "Filtres de recherche",
+  f_options: "Options",
+  f_see_results: "Voir les résultats",
+  back_top: "Retour en haut de la page",
+  opt_verified: "Profil vérifié",
+  opt_online: "En ligne maintenant",
+  opt_new: "Nouveaux membres",
+  opt_unseen: "Pas encore vu",
+  opt_seen: "Déjà vu",
+  opt_viewed_me: "A consulté mon profil",
+  opt_my_favs: "Dans mes favoris",
+  opt_fav_me: "M'a ajouté à ses favoris"
 };
