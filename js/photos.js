@@ -77,6 +77,7 @@ function renderSlots() {
       if (!/^image\//.test(f.type)) return say($("pmsg"), t("e_photo_type"), "err");
       say($("pmsg"), t("compressing"), "");
       f = await compressImage(f);
+      if (typeof autoTrimFile === "function") f = await autoTrimFile(f);   // enlève les bandes noires/blanches inutiles
       if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return say($("pmsg"), t("e_photo_type"), "err");
       if (f.size > 5 * 1024 * 1024) return say($("pmsg"), t("e_photo_size"), "err");
       say($("pmsg"), "", "");
