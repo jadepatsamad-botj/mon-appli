@@ -535,5 +535,6 @@ I18N.en = {
   imm_l1: "Sincere dating · Asian community",
   imm_l2: "Everyone carries one half.",
   imm_l3: "Find your precious one.",
-  imm_hint: "Scroll"
+  imm_hint: "Scroll",
+  imm_l2_lock: "What is precious is worth keeping."
 };

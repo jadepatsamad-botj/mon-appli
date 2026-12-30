@@ -535,5 +535,6 @@ I18N.fr = {
   imm_l1: "Rencontres sincères · Communauté asiatique",
   imm_l2: "Chacun porte une moitié.",
   imm_l3: "Trouvez votre précieux.",
-  imm_hint: "Faites défiler"
+  imm_hint: "Faites défiler",
+  imm_l2_lock: "Ce qui est précieux se garde."
 };
