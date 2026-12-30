@@ -43,10 +43,10 @@
   land.insertBefore(intro, hero);
   // Démo : « dating » en italique à côté de Jade, aussi dans la barre du haut
   var logo = land.querySelector(".lp-logo");
-  if (logo && !logo.querySelector(".imm-jade")) {   // « Jade » penché (mêmes lettres, même taille)
+  if (logo && !logo.querySelector(".imm-jade") && !logo.querySelector(".jl-jade")) {   // « Jade » penché (mêmes lettres, même taille)
     var jw = document.createElement("span"); jw.className = "imm-jade"; jw.textContent = logo.textContent.trim(); logo.textContent = ""; logo.appendChild(jw);
   }
-  if (logo && !logo.querySelector(".imm-dating")) { var em = document.createElement("em"); em.className = "imm-dating"; em.textContent = "dating"; logo.appendChild(em); }
+  if (logo && !logo.querySelector(".imm-dating") && !logo.querySelector(".jl-dating")) { var em = document.createElement("em"); em.className = "imm-dating"; em.textContent = "dating"; logo.appendChild(em); }
   // Textes de secours (au cas où le fichier de traductions en mémoire du navigateur serait plus ancien)
   var IMM_TXT = {
     fr: { imm_l1: "Rencontres sincères · Communauté asiatique", imm_l2: "Chacun porte une moitié.", imm_l3: "Trouvez votre précieux.", imm_hint: "Faites défiler" },

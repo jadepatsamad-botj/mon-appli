@@ -283,3 +283,15 @@ body.setup-on .topbar select { margin-top: 0; }
 .safebox h2 { margin: 0 0 10px; font-family: var(--font-title); font-weight: 600; }
 .safebox .tips { margin: 0 0 16px; padding-left: 20px; }
 body.modal-open { overflow: hidden; }
+
+/* Logo « Jade dating » (js/logo-jade.js) */
+.jl-jade { display: inline-block; font-style: normal; transform: skewX(-12deg); transform-origin: 50% 85%; }
+.jl-dating { font-family: var(--font-title); font-style: italic; font-weight: 400; font-size: .62em; letter-spacing: .01em; position: relative; top: -.2em; margin-left: .2em; color: inherit; }
+.lp-logo, #app-name { white-space: nowrap; }
+@media (max-width: 420px) {
+  .lp-bar { gap: 8px !important; }
+  .lp-bar .lp-logo { font-size: 1.4rem; }
+  .lp-bar .lp-login { font-size: .85rem; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
+  .lp-bar .lp-join-s { padding-left: 12px; padding-right: 12px; font-size: .85rem; white-space: nowrap; }
+  .jl-dating { font-size: .56em; margin-left: .16em; }
+}
