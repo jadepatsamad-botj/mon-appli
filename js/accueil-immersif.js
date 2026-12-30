@@ -81,7 +81,10 @@
     function fade(el, v) { el.style.opacity = v; el.style.transform = "translateY(" + ((1 - v) * 14) + "px)"; }
 
     // Déroulé, en secondes après le premier défilement
-    var T_CLOSE = 1.3, T_L2 = 0.6, T_L3 = 6.4, T_KEY = 8.2, T_KEY_IN = 9.8, T_TURN = 10.5, T_OPEN = 11.4, T_BTN = 11.8;
+    var T_CLOSE = 1.3, T_L2 = 0.6, T_L3 = 6.4, T_BTN = 7.6;
+    // Après le clic sur « Accéder à la suite » : la clé arrive (0 → 1,6 s), tourne (→ 2,3 s), le cadenas s'ouvre (→ 3,1 s), puis on entre
+    var K_IN = 1.6, K_TURN = 2.3, K_OPEN = 3.1, K_END = 3.7;
+    var tKey = 0, keying = false;
     var started = false, t0 = 0, done = false;
 
     // ---------- Contour du cadenas (côté droit en courbes, le gauche en miroir) ----------
@@ -121,9 +124,10 @@
     // État du cadenas selon le temps écoulé
     function state(t) {
       if (!started) return { open: 1, face: 0, key: 0, turn: 0, glow: 0, click: 0 };
-      var close = seg(t, 0, T_CLOSE), reopen = seg(t, T_TURN + 0.5, T_OPEN);
+      var kt = keying ? (performance.now() - tKey) / 1000 : -1;
+      var close = seg(t, 0, T_CLOSE), reopen = keying ? seg(kt, K_TURN, K_OPEN) : 0;
       var click = t > T_CLOSE - 0.1 && t < T_CLOSE + 0.25 ? Math.sin((t - T_CLOSE + 0.1) / 0.35 * Math.PI) * 0.05 : 0;
-      return { open: (1 - close) + reopen, face: close, key: seg(t, T_KEY, T_KEY_IN), turn: seg(t, T_KEY_IN + 0.1, T_TURN + 0.4), glow: seg(t, T_TURN + 0.5, T_OPEN + 0.6), click: click };
+      return { open: (1 - close) + reopen, face: close, key: keying ? seg(kt, 0, K_IN) : 0, turn: keying ? seg(kt, K_IN + 0.1, K_TURN) : 0, glow: keying ? seg(kt, K_TURN, K_END) : 0, click: click };
     }
 
     function paint(now) {
@@ -131,9 +135,9 @@
       if (!reduce) {
         fade(l2, started ? Math.min(seg(t, T_L2, T_L2 + 0.8), 1 - seg(t, T_L3 - 0.6, T_L3)) : 0);
         fade(l3, started ? seg(t, T_L3, T_L3 + 0.8) : 0);
-        fade(note, started ? seg(t, T_L2 + 0.3, T_L2 + 1.1) * (1 - seg(t, T_BTN - 0.2, T_BTN + 0.3)) : 0);
+        fade(note, started && !keying ? seg(t, T_L2 + 0.3, T_L2 + 1.1) * (1 - seg(t, T_BTN - 0.5, T_BTN)) : 0);   // le bouton prend sa place
         hint.style.opacity = started ? 1 - seg(t, 0, 0.4) : 1;
-        if (started && t >= T_BTN && enter.hidden) { enter.hidden = false; requestAnimationFrame(function () { enter.classList.add("on"); }); }
+        if (started && !keying && t >= T_BTN && enter.hidden) { enter.hidden = false; requestAnimationFrame(function () { enter.classList.add("on"); }); }
       }
       if (three) {
         var P = three.parts;
@@ -146,7 +150,7 @@
         k.visible = e > 0;
         k.position.set(0.02 + (1 - e) * 6.5, -0.15 + (1 - e) * 0.9, 0.44 + (1 - e) * 1.2);
         k.rotation.set(s.turn * Math.PI / 3, -0.55 * e, (1 - e) * 0.5);
-        three.group.rotation.y = Math.sin(now / 1000 * 0.6) * (started && t > T_KEY ? 0.03 : 0.12);
+        three.group.rotation.y = Math.sin(now / 1000 * 0.6) * (keying ? 0.03 : 0.12);
         three.group.position.y = three.lift + Math.sin(now / 1000 * 0.9) * 0.05;
         P.tassel.rotation.z = Math.sin(now / 1000 * 1.3) * 0.09;
         three.renderer.render(three.scene, three.camera);
@@ -254,8 +258,8 @@
       });
     }
 
-    // ---------- « Accéder à la suite » ----------
-    enter.addEventListener("click", function () {
+    // ---------- « Accéder à la suite » : la clé vient ouvrir le cadenas, puis on entre ----------
+    function finish() {
       if (done) return;
       done = true; gateOpen = false;
       try { sessionStorage.setItem("jade_gate", "1"); } catch (e) {}
@@ -270,9 +274,17 @@
         gate.remove();
         if (three) { try { three.renderer.dispose(); } catch (e) {} three = null; }
       }, 900);
+    }
+    enter.addEventListener("click", function () {
+      if (done || keying) return;
+      if (reduce) { finish(); return; }
+      if (!started) { started = true; t0 = performance.now() - T_BTN * 1000; }
+      keying = true; tKey = performance.now();
+      enter.classList.remove("on"); enter.disabled = true;
+      setTimeout(finish, K_END * 1000);
     });
 
-    // On ne dessine que si l'écran d'ouverture est affiché (un membre connecté ne le voit jamais)
+    // (voir plus haut) On ne dessine que tant que l'écran d'ouverture est affiché
     var looping = false, started3D = false;
     function frame(now) {
       if (done) { looping = false; return; }
