@@ -40,3 +40,6 @@
 .imm .lp-login, .imm .lp-join-s { white-space: nowrap; }
 @media (max-width: 420px) { .lp-logo .imm-dating { font-size: .55em; margin-left: .2em; } .imm .lp-bar { gap: 10px; } }
 .imm-droit .imm-dating { font-style: normal; }
+/* « dating » un peu plus haut que la ligne de « Jade » */
+.imm-dating { position: relative; top: -.5em; }
+.lp-logo .imm-dating { top: -.35em; }
