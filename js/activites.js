@@ -145,6 +145,7 @@ async function loadAdminEvents() {
       (counts[e.id] || 0) + " / " + e.capacity + " inscrits" + (e.min_level ? " · réservée " + LEVEL_NAME[e.min_level] : "")];
     var out = document.createElement("div");
     var btns = [
+      abtn("Modifier", async function () { editEvent(e); }),
       abtn("Voir les inscrits", async function () { await adminPeople(e, out); }),
       abtn(e.cancelled ? "Rétablir" : "Annuler", async function () {
         if (!e.cancelled && !confirm("Annuler cette activité ?")) return;
@@ -158,11 +159,59 @@ async function loadAdminEvents() {
     var row = arow(null, lines, btns); row.querySelector(".ainfo").appendChild(out); box.appendChild(row);
   });
 }
+// ---------- Modifier une activité existante (même formulaire que la création) ----------
+var editingEvent = null;
+function zonedParts(iso, tz) {
+  var p = {};
+  new Intl.DateTimeFormat("en-CA", { timeZone: tz || undefined, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+    .formatToParts(new Date(iso)).forEach(function (x) { p[x.type] = x.value; });
+  return { day: p.year + "-" + p.month + "-" + p.day, hour: (p.hour === "24" ? "00" : p.hour) + ":" + p.minute };
+}
+function evFormMode() {
+  var det = $("ev-title").closest("details"), sum = det && det.querySelector("summary");
+  if (sum) sum.textContent = editingEvent ? "Modifier l'activité : " + editingEvent.title : "Créer une activité";
+  $("ev-create").textContent = editingEvent ? "Enregistrer les modifications" : "Publier l'activité";
+  var c = $("ev-edit-cancel");
+  if (!c) {
+    c = document.createElement("button"); c.type = "button"; c.id = "ev-edit-cancel"; c.className = "secondary"; c.textContent = "Annuler la modification";
+    c.onclick = function () { editingEvent = null; evClearForm(); evFormMode(); say($("ev-msg"), "", ""); };
+    $("ev-create").insertAdjacentElement("afterend", c);
+  }
+  c.hidden = !editingEvent;
+  var ph = $("ev-photo-now");
+  if (!ph) { ph = document.createElement("small"); ph.id = "ev-photo-now"; ph.className = "sub"; ph.style.margin = "0"; $("ev-photo").insertAdjacentElement("afterend", ph); }
+  ph.textContent = editingEvent && editingEvent.photo_url ? "Photo actuelle conservée (choisis-en une autre pour la remplacer)." : "";
+}
+function evClearForm() {
+  ["ev-title", "ev-desc", "ev-city", "ev-date", "ev-address", "ev-photo"].forEach(function (id) { $(id).value = ""; });
+  $("ev-country").value = ""; $("ev-time").value = "19:00"; $("ev-dur").value = 2; $("ev-cap").value = 10; $("ev-price").value = 0; $("ev-level").value = "0";
+  $("ev-check").textContent = "";
+}
+function editEvent(e) {
+  editingEvent = e;
+  if (!$("ev-country").childElementCount) fillCountries($("ev-country"), "choose");
+  fillEvTz();
+  $("ev-title").value = e.title || ""; $("ev-desc").value = e.description || ""; $("ev-city").value = e.city || "";
+  $("ev-country").value = e.country || ""; $("ev-address").value = e.address || ""; $("ev-photo").value = "";
+  var tz = e.tz || $("ev-tz").value || "Europe/Paris";
+  if (!Array.prototype.some.call($("ev-tz").options, function (o) { return o.value === tz; })) {
+    var o = document.createElement("option"); o.value = tz; o.textContent = tz; $("ev-tz").appendChild(o);
+  }
+  $("ev-tz").value = tz;
+  var z = zonedParts(e.starts_at, tz); $("ev-date").value = z.day; $("ev-time").value = z.hour;
+  $("ev-dur").value = e.duration_hours || 2; $("ev-cap").value = e.capacity || 10; $("ev-price").value = e.price_eur || 0; $("ev-level").value = String(e.min_level || 0);
+  evCheck(); evFormMode();
+  var det = $("ev-title").closest("details"); if (det) { det.open = true; det.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  say($("ev-msg"), "Tu modifies « " + e.title + " ». Change ce que tu veux puis clique sur « Enregistrer les modifications ».", "");
+  $("ev-title").focus({ preventScroll: true });
+}
+
 $("ev-create").onclick = async function () {
   var title = $("ev-title").value.trim(), day = $("ev-date").value, hour = $("ev-time").value, tz = $("ev-tz").value;
-  if (title.length < 3 || !day || !hour) return say($("admsg"), "Indique au moins un titre, une date et une heure.", "err");
+  if (title.length < 3 || !day || !hour) return say($("ev-msg"), "Indique au moins un titre, une date et une heure.", "err");
   var start = zonedToDate(day, hour, tz);
-  if (start.getTime() < Date.now()) return say($("admsg"), "Cette date est déjà passée à l'heure du lieu.", "err");
+  var sameStart = editingEvent && new Date(editingEvent.starts_at).getTime() === start.getTime();
+  if (!sameStart && start.getTime() < Date.now()) return say($("ev-msg"), "Cette date est déjà passée à l'heure du lieu.", "err");
   // Photo de l'activité (facultative), déposée dans l'espace public « event-photos »
   var photoUrl = null, pf = $("ev-photo").files[0];
   if (pf) {
@@ -170,9 +219,9 @@ $("ev-create").onclick = async function () {
       var small = await compressImage(pf, 1600);
       var ppath = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
       var upl = await db.storage.from("event-photos").upload(ppath, small, { contentType: small.type || "image/jpeg" });
-      if (upl.error) return say($("admsg"), "Photo : " + upl.error.message + " (lance sql/activites-plus.sql)", "err");
+      if (upl.error) return say($("ev-msg"), "Photo : " + upl.error.message + " (lance sql/activites-plus.sql)", "err");
       photoUrl = db.storage.from("event-photos").getPublicUrl(ppath).data.publicUrl;
-    } catch (x) { return say($("admsg"), "Photo : " + (x.message || x), "err"); }
+    } catch (x) { return say($("ev-msg"), "Photo : " + (x.message || x), "err"); }
   }
   var row = {
     address: $("ev-address").value.trim() || null, photo_url: photoUrl,
@@ -181,15 +230,19 @@ $("ev-create").onclick = async function () {
     duration_hours: parseFloat($("ev-dur").value) || 2, capacity: parseInt($("ev-cap").value, 10) || 10,
     price_eur: parseFloat($("ev-price").value) || 0, min_level: parseInt($("ev-level").value, 10) || 0
   };
+  var editing = editingEvent;
+  if (editing && !photoUrl) delete row.photo_url;   // on garde la photo actuelle
+  function save(data) { return editing ? db.from("events").update(data).eq("id", editing.id) : db.from("events").insert(data); }
   $("ev-create").disabled = true;
-  var r = await db.from("events").insert(row), noTz = false;
-  if (r.error && /address|photo_url/.test(r.error.message || "")) { delete row.address; delete row.photo_url; r = await db.from("events").insert(row); }   // colonnes pas encore créées
-  if (r.error && /tz/.test(r.error.message || "")) { delete row.tz; noTz = true; r = await db.from("events").insert(row); }   // colonne tz pas encore créée
+  var r = await save(row), noTz = false;
+  if (r.error && /address|photo_url/.test(r.error.message || "")) { delete row.address; delete row.photo_url; r = await save(row); }   // colonnes pas encore créées
+  if (r.error && /tz/.test(r.error.message || "")) { delete row.tz; noTz = true; r = await save(row); }   // colonne tz pas encore créée
   $("ev-create").disabled = false;
-  if (r.error) return say($("admsg"), r.error.message, "err");
-  ["ev-title", "ev-desc", "ev-city", "ev-date", "ev-address", "ev-photo"].forEach(function (id) { $(id).value = ""; });
-  $("ev-check").textContent = "";
-  say($("admsg"), noTz ? "Activité publiée ✓ (lance sql/activites-heure-locale.sql dans Supabase pour afficher l'heure du lieu)" : "Activité publiée ✓", "ok"); loadAdminEvents();
+  if (r.error) return say($("ev-msg"), r.error.message, "err");
+  editingEvent = null; evClearForm(); evFormMode();
+  var det = $("ev-title").closest("details"); if (editing && det) det.open = false;
+  var done = editing ? "Activité modifiée ✓" : "Activité publiée ✓";
+  say($("ev-msg"), noTz ? done + " (lance sql/activites-heure-locale.sql dans Supabase pour afficher l'heure du lieu)" : done, "ok"); loadAdminEvents();
 };
 
 // Inscrits d'une activité pour l'admin : une fois la sortie commencée, on coche qui était présent·e
@@ -210,7 +263,7 @@ async function adminPeople(e, out) {
         c.disabled = true;
         var r = await db.rpc("admin_set_attended", { eid: e.id, uid: x.user_id, flag: c.checked });
         c.disabled = false;
-        if (r.error) { c.checked = !c.checked; say($("admsg"), r.error.message, "err"); }
+        if (r.error) { c.checked = !c.checked; say($("ev-msg"), r.error.message, "err"); }
       };
       line.appendChild(c); line.appendChild(document.createTextNode(" " + txt + " · présent·e"));
     } else line.textContent = txt;

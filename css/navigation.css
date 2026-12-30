@@ -146,3 +146,4 @@ body.nav-on { grid-template-columns: minmax(0, 1fr); }
   body.desk-nav #tabbar button.on { border-bottom-color: #aeb0e3; background: rgba(174, 176, 227, .1); }
   body.desk-nav .top-me #top-initial { background: #2a2a3d; color: #d8d9f3; }
 }
+#admin details { scroll-margin-top: 96px; }
