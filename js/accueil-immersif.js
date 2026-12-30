@@ -19,6 +19,7 @@
   var land = $("landing"), hero = land && land.querySelector(".lp-hero");
   if (!land || !hero) return;
   document.documentElement.classList.add("imm");
+  if (q.has("cadenas")) document.documentElement.classList.add("imm-lock");
   // Démo : « dating » écrit droit (sans italique) avec ?immersif&droit
   if (q.has("droit")) document.documentElement.classList.add("imm-droit");
 
@@ -38,6 +39,7 @@
         '<p class="imm-line imm-l1"><span class="imm-brand"><span class="imm-jade">Jade</span><em class="imm-dating">dating</em></span><span class="imm-sub" data-i18n="imm_l1"></span></p>' +
         '<p class="imm-line imm-l2" data-i18n="' + (LOCK ? 'imm_l2_lock' : 'imm_l2') + '"></p>' +
         '<p class="imm-line imm-l3" data-i18n="imm_l3"></p>' +
+        (LOCK ? '<p class="imm-note" data-i18n="imm_note_lock"></p>' : '') +
       '</div>' +
       '<div class="imm-hint"><span data-i18n="imm_hint"></span><i aria-hidden="true"></i></div>' +
     '</div>';
@@ -50,8 +52,8 @@
   if (logo && !logo.querySelector(".imm-dating") && !logo.querySelector(".jl-dating")) { var em = document.createElement("em"); em.className = "imm-dating"; em.textContent = "dating"; logo.appendChild(em); }
   // Textes de secours (au cas où le fichier de traductions en mémoire du navigateur serait plus ancien)
   var IMM_TXT = {
-    fr: { imm_l1: "Rencontres sincères · Communauté asiatique", imm_l2: "Chacun porte une moitié.", imm_l2_lock: "Ce qui est précieux se garde.", imm_l3: "Trouvez votre précieux.", imm_hint: "Faites défiler" },
-    en: { imm_l1: "Sincere dating · Asian community", imm_l2: "Everyone carries one half.", imm_l2_lock: "What is precious is worth keeping.", imm_l3: "Find your precious one.", imm_hint: "Scroll" }
+    fr: { imm_l1: "Rencontres sincères · Communauté asiatique", imm_l2: "Chacun porte une moitié.", imm_l2_lock: "Ce qui est précieux se garde.", imm_note_lock: "En Chine, le « cadenas de longue vie » (长命锁) est un porte-bonheur que l'on offre à ceux qu'on aime, pour les protéger et leur souhaiter une longue vie. Chez Jade, il garde ce qui compte vraiment : la personne que vous cherchez.", imm_l3: "Trouvez votre précieux.", imm_hint: "Faites défiler" },
+    en: { imm_l1: "Sincere dating · Asian community", imm_l2: "Everyone carries one half.", imm_l2_lock: "What is precious is worth keeping.", imm_note_lock: "In China, the “longevity lock” (长命锁) is a good-luck charm given to loved ones to protect them and wish them a long life. At Jade, it keeps what truly matters: the person you are looking for.", imm_l3: "Find your precious one.", imm_hint: "Scroll" }
   };
   function tx(k) { var v = t(k); return v !== k ? v : ((IMM_TXT[lang] || IMM_TXT.fr)[k] || IMM_TXT.fr[k]); }
   function paintTexts() {
@@ -63,6 +65,7 @@
 
   var stage = intro.querySelector(".imm-stage"), canvas = intro.querySelector(".imm-canvas");
   var lines = [intro.querySelector(".imm-l1"), intro.querySelector(".imm-l2"), intro.querySelector(".imm-l3")];
+  var note = intro.querySelector(".imm-note");
   var hint = intro.querySelector(".imm-hint"), halfL = intro.querySelector(".imm-l"), halfR = intro.querySelector(".imm-r");
 
   // Contour du cadenas chinois : côté droit en courbes, le côté gauche est le miroir
@@ -118,13 +121,14 @@
     lines[2].style.opacity = reduce ? 1 : band(p, 0.58, 0.68, 0.86, 0.96);
     lines.forEach(function (l, i) { l.style.transform = "translateY(" + ((1 - Number(l.style.opacity)) * (i === 0 ? -14 : 18)) + "px)"; });
     hint.style.opacity = reduce ? 0 : clamp(1 - p * 8);
+    if (note) note.style.opacity = reduce ? 1 : band(p, 0.24, 0.34, 0.88, 0.97);   // la signification du cadenas, en petit
     stage.style.setProperty("--fade", clamp((p - 0.9) / 0.1));
     if (three && three.lock) {
       var P = three.parts, open = 1 - join, after2 = clamp((p - 0.55) / 0.35);
       P.pivot.rotation.y = open * 1.15; P.pivot.position.y = open * 0.5;      // l'anse se referme
       P.inner.rotation.y = open * 0.7; P.inner.rotation.x = -0.25 * open;
       var click = p > 0.53 && p < 0.62 ? Math.sin((p - 0.53) / 0.09 * Math.PI) * 0.05 : 0;   // petit « clic »
-      three.group.scale.setScalar(1 + after2 * 0.06 + click);
+      three.group.scale.setScalar(0.82 * (1 + after2 * 0.06 + click));
       three.glow.material.opacity = 0.55 * ease(after2);
       three.join = join;
     } else if (three) {
@@ -204,7 +208,7 @@
         var cap = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.08, 20), gold); cap.position.y = -0.44; tassel.add(cap);
         var fringe = new T.Mesh(new T.CylinderGeometry(0.06, 0.17, 0.95, 24), red); fringe.position.y = -0.95; tassel.add(fringe);
         inner.add(tassel);
-        inner.position.y = 0.3; group.add(inner); group.scale.setScalar(0.9);
+        inner.position.y = 0.3; group.add(inner); group.scale.setScalar(0.82);
         parts = { inner: inner, pivot: pivot, tassel: tassel };
       } else {
         right = halfDisc("#8fc2a7"); left = halfDisc("#a6d0ba");
@@ -245,7 +249,7 @@
     three.lift = visH * 0.05;
     three.ySep = (w / h) < 0.8 ? visH * 0.13 : 0;
     three.drop = (w / h) < 0.8 ? visH * 0.08 : 0.25;
-    if (LOCK) { three.drop = visH * ((w / h) < 0.8 ? 0.11 : 0.07); three.lift = visH * 0.03; }
+    if (LOCK) { three.drop = visH * ((w / h) < 0.8 ? 0.11 : 0.07); three.lift = visH * 0.085; }
   }
   window.addEventListener("resize", resize);
 

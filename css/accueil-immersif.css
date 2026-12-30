@@ -90,3 +90,8 @@
 /* « Jade » penché comme un italique, mais avec ses lettres d'origine et la même taille */
 .imm-jade { display: inline-block; font-style: normal; transform: skewX(-12deg); transform-origin: 50% 85%; }
 .lp-logo .imm-dating { margin-left: .2em; }
+/* Signification du cadenas, en petit italique sous la phrase */
+.imm-note { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%); width: min(620px, calc(100% - 48px)); margin: 0;
+  font-family: var(--font-title); font-style: italic; font-size: .98rem; line-height: 1.5; text-align: center; color: var(--lp-mute); opacity: 0; }
+.imm-lock .imm-l2, .imm-lock .imm-l3 { bottom: 15%; }
+@media (max-width: 700px) { .imm-note { font-size: .86rem; bottom: 5%; } .imm-lock .imm-l2, .imm-lock .imm-l3 { bottom: 21%; } }
