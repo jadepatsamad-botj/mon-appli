@@ -48,3 +48,6 @@
 .imm-dating { top: -.8em; }
 .lp-logo .imm-dating { margin-left: .1em; top: -.55em; }
 @media (max-width: 420px) { .lp-logo .imm-dating { margin-left: .08em; } }
+/* Version retenue : italique, un peu moins haut */
+.imm-dating { top: -.55em; }
+.lp-logo .imm-dating { top: -.38em; }
