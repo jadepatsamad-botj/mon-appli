@@ -1,4 +1,4 @@
-/* Démo palette C · Noir, blanc & or champagne (activée par ?theme=c) */
+/* Palette officielle de Jade · Noir, blanc & or champagne */
 :root {
   --olive: #0b0b0b; --olive-light: #3a3a3a; --olive-dark: #000000; --cream: #ffffff; --on-olive: #0b0b0b; --blush: #f5f1e8;
   --bg: #ffffff; --card: #ffffff; --fg: #0b0b0b; --muted: #6e6e6e;
@@ -58,3 +58,4 @@ body.desk-nav .topbar #tabbar { background: transparent !important; }
 .fcheck, .cname .fcheck, .il1 .fcheck, .cside-name .fcheck { background: #a8894d !important; color: #fff !important; }
 .imm-gate { background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #fafafa 55%, #f2f2f2 100%) !important; }
 @media (prefers-color-scheme: dark) { .imm-gate { background: radial-gradient(ellipse at 50% 42%, #1a1a1a 0%, #0e0e0e 60%, #070707 100%) !important; } }
+.srch-filter { background: #ffffff !important; color: #0b0b0b !important; border: 1px solid #ebebeb !important; }
