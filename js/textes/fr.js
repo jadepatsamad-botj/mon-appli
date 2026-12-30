@@ -168,8 +168,8 @@ I18N.fr = {
   s4: "Ne partagez jamais vos papiers d'identité, codes bancaires ou codes reçus par SMS.",
   s5: "Pour un premier rendez-vous, choisissez un **lieu public** et prévenez un proche.",
   s6: "Un comportement suspect ? **Signalez** le profil et **bloquez** la personne.",
-  delete_confirm: "Supprimer définitivement votre compte, votre profil, vos photos et vos messages ? Cette action est irréversible.",
-  deleting: "Suppression en cours…", e_delete: "Suppression impossible : ", deleted: "Votre compte a été supprimé.",
+  delete_confirm: "Supprimer votre compte ?\n\nVotre compte sera désactivé tout de suite et votre profil ne sera plus visible. Nous le gardons pendant 1 mois : si vous vous reconnectez avant le {d}, il sera réactivé tel quel. Après cette date, votre compte, votre profil, vos photos et vos messages seront effacés à jamais.",
+  deleting: "Suppression en cours…", e_delete: "Suppression impossible : ", deleted: "Votre compte est désactivé. Il sera effacé à jamais le {d}. Pour le récupérer, il suffit de vous reconnecter avant cette date.",
   verify_title: "Vérifier mon profil",
   verify_text: "Un profil vérifié rassure les autres. Envoyez un selfie où l'on voit clairement votre visage et une feuille sur laquelle vous avez écrit le nom de l'appli et la date du jour. L'équipe le compare à vos photos. Le selfie reste privé et n'est jamais montré aux autres.",
   verify_file: "Votre selfie", verify_send: "Envoyer pour vérification",
@@ -518,5 +518,6 @@ I18N.fr = {
   side_not_verified: "Non vérifié",
   side_interests: "Centres d'intérêt",
   side_about: "À propos",
-  side_info: "Infos sur {n}"
+  side_info: "Infos sur {n}",
+  acct_restored: "Bon retour ! La suppression de votre compte est annulée : votre profil est de nouveau actif."
 };

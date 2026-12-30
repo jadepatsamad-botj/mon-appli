@@ -168,8 +168,8 @@ I18N.vi = {
   s4: "Không chia sẻ giấy tờ tùy thân, mã ngân hàng hay mã nhận qua SMS.",
   s5: "Buổi hẹn đầu tiên nên ở **nơi công cộng** và báo cho người thân.",
   s6: "Thấy hành vi đáng ngờ? Hãy **báo cáo** hồ sơ và **chặn** người đó.",
-  delete_confirm: "Xóa vĩnh viễn tài khoản, hồ sơ, ảnh và tin nhắn của bạn? Không thể hoàn tác.",
-  deleting: "Đang xóa…", e_delete: "Không xóa được: ", deleted: "Tài khoản của bạn đã được xóa.",
+  delete_confirm: "Xóa tài khoản của bạn?\n\nTài khoản sẽ bị vô hiệu hóa ngay và hồ sơ sẽ không còn hiển thị. Chúng tôi giữ tài khoản trong 1 tháng: nếu bạn đăng nhập lại trước ngày {d}, tài khoản sẽ được khôi phục như cũ. Sau ngày đó, tài khoản, hồ sơ, ảnh và tin nhắn của bạn sẽ bị xóa vĩnh viễn.",
+  deleting: "Đang xóa…", e_delete: "Không xóa được: ", deleted: "Tài khoản của bạn đã bị vô hiệu hóa và sẽ bị xóa vĩnh viễn vào ngày {d}. Để lấy lại, chỉ cần đăng nhập lại trước ngày đó.",
   verify_title: "Xác minh hồ sơ của tôi",
   verify_text: "Hồ sơ đã xác minh tạo thêm sự tin tưởng. Hãy gửi ảnh selfie thấy rõ khuôn mặt, cầm tờ giấy ghi tên ứng dụng và ngày hôm nay. Đội ngũ sẽ đối chiếu với ảnh hồ sơ của bạn. Ảnh selfie được giữ riêng tư và không bao giờ hiển thị cho người khác.",
   verify_file: "Ảnh selfie của bạn", verify_send: "Gửi để xác minh",
@@ -518,5 +518,6 @@ I18N.vi = {
   side_not_verified: "Chưa xác minh",
   side_interests: "Sở thích",
   side_about: "Giới thiệu",
-  side_info: "Thông tin về {n}"
+  side_info: "Thông tin về {n}",
+  acct_restored: "Chào mừng bạn trở lại! Yêu cầu xóa tài khoản đã được hủy: hồ sơ của bạn hoạt động trở lại."
 };

@@ -222,10 +222,10 @@ I18N.tl = {
   s4: "Huwag ibahagi ang iyong ID, banking code o mga code na natanggap sa SMS.",
   s5: "Para sa unang date, pumili ng **pampublikong lugar** at ipaalam sa kapamilya o kaibigan.",
   s6: "May kahina-hinalang kilos? **I-report** ang profile at **i-block** ang tao.",
-  delete_confirm: "Permanenteng burahin ang account, profile, mga larawan at mensahe mo? Hindi na ito mababawi.",
+  delete_confirm: "Burahin ang iyong account?\n\nAgad na idi-deactivate ang iyong account at hindi na makikita ang profile mo. Itatago namin ito nang 1 buwan: kung mag-log in ka ulit bago ang {d}, maibabalik ito gaya ng dati. Pagkatapos ng petsang iyon, permanenteng mabubura ang account, profile, mga larawan at mensahe mo.",
   deleting: "Binubura…",
   e_delete: "Hindi mabura: ",
-  deleted: "Nabura na ang account mo.",
+  deleted: "Na-deactivate na ang iyong account at permanenteng mabubura ito sa {d}. Para maibalik, mag-log in lang ulit bago ang petsang iyon.",
   verify_title: "I-verify ang profile ko",
   verify_text: "Mas nakakapanatag ang verified na profile. Magpadala ng selfie na malinaw ang mukha mo habang hawak ang papel na may pangalan ng app at petsa ngayon. Ikukumpara ito ng team sa mga larawan mo. Pribado ang selfie at hindi kailanman ipapakita sa iba.",
   verify_file: "Ang selfie mo",
@@ -578,5 +578,6 @@ I18N.tl = {
   side_not_verified: "Hindi pa beripikado",
   side_interests: "Mga hilig",
   side_about: "Tungkol sa akin",
-  side_info: "Impormasyon ni {n}"
+  side_info: "Impormasyon ni {n}",
+  acct_restored: "Maligayang pagbabalik! Kinansela ang pagbura ng account mo: aktibo na ulit ang profile mo."
 };

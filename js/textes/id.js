@@ -168,8 +168,8 @@ I18N.id = {
   s4: "Jangan pernah membagikan dokumen identitas, kode perbankan, atau kode yang diterima lewat SMS.",
   s5: "Untuk kencan pertama, pilih **tempat umum** dan beri tahu kerabat atau teman.",
   s6: "Ada perilaku mencurigakan? **Laporkan** profilnya dan **blokir** orang tersebut.",
-  delete_confirm: "Hapus akun, profil, foto, dan pesan Anda secara permanen? Tindakan ini tidak dapat dibatalkan.",
-  deleting: "Menghapus…", e_delete: "Tidak dapat menghapus: ", deleted: "Akun Anda telah dihapus.",
+  delete_confirm: "Hapus akun Anda?\n\nAkun Anda akan langsung dinonaktifkan dan profil tidak akan terlihat lagi. Kami menyimpannya selama 1 bulan: jika Anda masuk lagi sebelum {d}, akun akan aktif kembali seperti semula. Setelah tanggal itu, akun, profil, foto, dan pesan Anda akan dihapus selamanya.",
+  deleting: "Menghapus…", e_delete: "Tidak dapat menghapus: ", deleted: "Akun Anda dinonaktifkan dan akan dihapus selamanya pada {d}. Untuk memulihkannya, cukup masuk lagi sebelum tanggal itu.",
   verify_title: "Verifikasi profil saya",
   verify_text: "Profil terverifikasi lebih meyakinkan bagi orang lain. Kirim selfie yang menampilkan wajah Anda dengan jelas sambil memegang kertas bertuliskan nama aplikasi dan tanggal hari ini. Tim akan membandingkannya dengan foto Anda. Selfie tetap pribadi dan tidak pernah ditampilkan kepada orang lain.",
   verify_file: "Selfie Anda", verify_send: "Kirim untuk verifikasi",
@@ -518,5 +518,6 @@ I18N.id = {
   side_not_verified: "Belum terverifikasi",
   side_interests: "Minat",
   side_about: "Tentang",
-  side_info: "Info tentang {n}"
+  side_info: "Info tentang {n}",
+  acct_restored: "Selamat datang kembali! Penghapusan akun dibatalkan: profil Anda aktif kembali."
 };

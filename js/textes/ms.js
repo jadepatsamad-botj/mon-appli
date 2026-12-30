@@ -222,10 +222,10 @@ I18N.ms = {
   s4: "Jangan kongsi dokumen pengenalan, kod perbankan atau kod yang diterima melalui SMS.",
   s5: "Untuk temu janji pertama, pilih **tempat awam** dan maklumkan kepada ahli keluarga atau rakan.",
   s6: "Ada tingkah laku mencurigakan? **Laporkan** profil itu dan **sekat** orang tersebut.",
-  delete_confirm: "Padam akaun, profil, foto dan mesej anda secara kekal? Tindakan ini tidak boleh dibatalkan.",
+  delete_confirm: "Padam akaun anda?\n\nAkaun anda akan dinyahaktifkan serta-merta dan profil tidak lagi kelihatan. Kami menyimpannya selama 1 bulan: jika anda log masuk semula sebelum {d}, akaun akan diaktifkan semula seperti biasa. Selepas tarikh itu, akaun, profil, foto dan mesej anda akan dipadam selama-lamanya.",
   deleting: "Memadam…",
   e_delete: "Tidak dapat memadam: ",
-  deleted: "Akaun anda telah dipadam.",
+  deleted: "Akaun anda telah dinyahaktifkan dan akan dipadam selama-lamanya pada {d}. Untuk mendapatkannya semula, log masuk sebelum tarikh itu.",
   verify_title: "Sahkan profil saya",
   verify_text: "Profil yang disahkan lebih meyakinkan orang lain. Hantar swafoto yang jelas menunjukkan wajah anda sambil memegang kertas yang tertulis nama aplikasi dan tarikh hari ini. Pasukan kami akan membandingkannya dengan foto anda. Swafoto kekal peribadi dan tidak sekali-kali dipaparkan kepada orang lain.",
   verify_file: "Swafoto anda",
@@ -578,5 +578,6 @@ I18N.ms = {
   side_not_verified: "Belum disahkan",
   side_interests: "Minat",
   side_about: "Tentang",
-  side_info: "Maklumat {n}"
+  side_info: "Maklumat {n}",
+  acct_restored: "Selamat kembali! Pemadaman akaun dibatalkan: profil anda aktif semula."
 };

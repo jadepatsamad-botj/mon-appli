@@ -168,8 +168,8 @@ I18N.en = {
   s4: "Never share your ID documents, banking codes or codes received by SMS.",
   s5: "For a first date, choose a **public place** and tell a friend or relative.",
   s6: "Suspicious behaviour? **Report** the profile and **block** the person.",
-  delete_confirm: "Permanently delete your account, profile, photos and messages? This cannot be undone.",
-  deleting: "Deleting…", e_delete: "Could not delete: ", deleted: "Your account has been deleted.",
+  delete_confirm: "Delete your account?\n\nYour account will be deactivated right away and your profile will no longer be visible. We keep it for 1 month: if you log in again before {d}, it will be reactivated as it was. After that date, your account, profile, photos and messages will be erased forever.",
+  deleting: "Deleting…", e_delete: "Could not delete: ", deleted: "Your account is deactivated. It will be erased forever on {d}. To get it back, just log in again before that date.",
   verify_title: "Verify my profile",
   verify_text: "A verified profile reassures others. Send a selfie where your face is clearly visible, holding a sheet of paper on which you wrote the app name and today's date. The team compares it with your photos. The selfie stays private and is never shown to others.",
   verify_file: "Your selfie", verify_send: "Send for verification",
@@ -518,5 +518,6 @@ I18N.en = {
   side_not_verified: "Not verified",
   side_interests: "Interests",
   side_about: "About",
-  side_info: "About {n}"
+  side_info: "About {n}",
+  acct_restored: "Welcome back! Your account deletion has been cancelled: your profile is active again."
 };

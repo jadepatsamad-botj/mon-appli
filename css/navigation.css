@@ -147,3 +147,10 @@ body.nav-on { grid-template-columns: minmax(0, 1fr); }
   body.desk-nav .top-me #top-initial { background: #2a2a3d; color: #d8d9f3; }
 }
 #admin details { scroll-margin-top: 96px; }
+/* Petit message en bas de l'écran */
+.jade-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90;
+  display: flex; align-items: center; gap: 12px; max-width: min(560px, calc(100vw - 32px)); padding: 14px 14px 14px 18px; border-radius: 14px;
+  background: #2b2a3d; color: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.25); line-height: 1.4; }
+.jade-toast[hidden] { display: none; }
+.jade-toast .jt-x { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+@media (min-width: 1024px) { .jade-toast { bottom: 32px; } }
