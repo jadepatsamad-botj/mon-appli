@@ -31,3 +31,11 @@
   .imm-hint i { animation: none; }
   .imm #landing .rv { opacity: 1; transform: none; transition: none; }
 }
+
+/* « Jade dating » : dating en italique, plus petit, à côté de Jade */
+.imm-brand { display: inline-flex; align-items: baseline; gap: .18em; }
+.imm-dating { font-family: var(--font-title); font-style: italic; font-weight: 400; font-size: .42em; letter-spacing: .01em; color: var(--lp-ink, #1f1c1b); }
+.lp-logo .imm-dating { margin-left: .25em; font-size: .62em; }
+@media (prefers-color-scheme: dark) { .imm-dating { color: inherit; } }
+.imm .lp-login, .imm .lp-join-s { white-space: nowrap; }
+@media (max-width: 420px) { .lp-logo .imm-dating { font-size: .55em; margin-left: .2em; } .imm .lp-bar { gap: 10px; } }

@@ -32,13 +32,16 @@
         '<path class="imm-half imm-r" d="M3 -90 A90 90 0 0 1 3 90 L3 32 A32 32 0 0 0 3 -32 Z" fill="url(#imm-g2)"/>' +
       '</svg>' +
       '<div class="imm-lines">' +
-        '<p class="imm-line imm-l1"><span class="imm-brand">Jade</span><span class="imm-sub" data-i18n="imm_l1"></span></p>' +
+        '<p class="imm-line imm-l1"><span class="imm-brand">Jade<em class="imm-dating">dating</em></span><span class="imm-sub" data-i18n="imm_l1"></span></p>' +
         '<p class="imm-line imm-l2" data-i18n="imm_l2"></p>' +
         '<p class="imm-line imm-l3" data-i18n="imm_l3"></p>' +
       '</div>' +
       '<div class="imm-hint"><span data-i18n="imm_hint"></span><i aria-hidden="true"></i></div>' +
     '</div>';
   land.insertBefore(intro, hero);
+  // Démo : « dating » en italique à côté de Jade, aussi dans la barre du haut
+  var logo = land.querySelector(".lp-logo");
+  if (logo && !logo.querySelector(".imm-dating")) { var em = document.createElement("em"); em.className = "imm-dating"; em.textContent = "dating"; logo.appendChild(em); }
   // Textes de secours (au cas où le fichier de traductions en mémoire du navigateur serait plus ancien)
   var IMM_TXT = {
     fr: { imm_l1: "Rencontres sincères · Communauté asiatique", imm_l2: "Chacun porte une moitié.", imm_l3: "Trouvez votre précieux.", imm_hint: "Faites défiler" },
