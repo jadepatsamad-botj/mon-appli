@@ -537,5 +537,6 @@ I18N.fr = {
   imm_l3: "Trouvez votre précieux.",
   imm_hint: "Faites défiler",
   imm_l2_lock: "Ce qui est précieux se garde.",
-  imm_note_lock: "En Chine, le « cadenas de longue vie » (长命锁) est un porte-bonheur que l'on offre à ceux qu'on aime, pour les protéger et leur souhaiter une longue vie. Chez Jade, il garde ce qui compte vraiment : la personne que vous cherchez."
+  imm_note_lock: "En Chine, le « cadenas de longue vie » (长命锁) est un porte-bonheur que l'on offre à ceux qu'on aime, pour les protéger et leur souhaiter une longue vie. Chez Jade, il garde ce qui compte vraiment : la personne que vous cherchez.",
+  imm_enter: "Accéder à la suite"
 };

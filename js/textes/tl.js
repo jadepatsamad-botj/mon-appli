@@ -596,5 +596,6 @@ I18N.tl = {
   imm_l2_lock: "Ang mahalaga ay dapat ingatan.",
   imm_note_lock: "Sa China, ang “kandado ng mahabang buhay” (长命锁) ay anting-anting na ibinibigay sa mga mahal sa buhay para protektahan sila at hilingin ang mahabang buhay. Sa Jade, iniingatan nito ang tunay na mahalaga: ang taong hinahanap mo.",
   imm_l3: "Hanapin ang iyong mahal.",
-  imm_hint: "Mag-scroll pababa"
+  imm_hint: "Mag-scroll pababa",
+  imm_enter: "Magpatuloy"
 };

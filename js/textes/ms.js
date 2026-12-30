@@ -596,5 +596,6 @@ I18N.ms = {
   imm_l2_lock: "Yang berharga patut dijaga.",
   imm_note_lock: "Di China, “mangga panjang umur” (长命锁) ialah azimat tuah yang diberikan kepada orang tersayang untuk melindungi mereka dan mendoakan umur panjang. Di Jade, ia menjaga perkara yang paling penting: orang yang anda cari.",
   imm_l3: "Temui insan berharga anda.",
-  imm_hint: "Tatal ke bawah"
+  imm_hint: "Tatal ke bawah",
+  imm_enter: "Teruskan"
 };

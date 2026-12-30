@@ -536,5 +536,6 @@ I18N.vi = {
   imm_l2_lock: "Điều quý giá cần được gìn giữ.",
   imm_note_lock: "Ở Trung Quốc, “khóa trường mệnh” (长命锁) là bùa may mắn được tặng cho người thân yêu để bảo vệ và chúc họ sống lâu. Ở Jade, nó gìn giữ điều thật sự quan trọng: người mà bạn đang tìm kiếm.",
   imm_l3: "Tìm người quý giá của bạn.",
-  imm_hint: "Cuộn xuống"
+  imm_hint: "Cuộn xuống",
+  imm_enter: "Tiếp tục"
 };

@@ -537,5 +537,6 @@ I18N.en = {
   imm_l3: "Find your precious one.",
   imm_hint: "Scroll",
   imm_l2_lock: "What is precious is worth keeping.",
-  imm_note_lock: "In China, the “longevity lock” (长命锁) is a good-luck charm given to loved ones to protect them and wish them a long life. At Jade, it keeps what truly matters: the person you are looking for."
+  imm_note_lock: "In China, the “longevity lock” (长命锁) is a good-luck charm given to loved ones to protect them and wish them a long life. At Jade, it keeps what truly matters: the person you are looking for.",
+  imm_enter: "Continue"
 };

@@ -536,5 +536,6 @@ I18N.id = {
   imm_l2_lock: "Yang berharga layak dijaga.",
   imm_note_lock: "Di Tiongkok, “gembok panjang umur” (长命锁) adalah jimat keberuntungan yang diberikan kepada orang tercinta untuk melindungi mereka dan mendoakan umur panjang. Di Jade, gembok ini menjaga hal yang paling penting: orang yang Anda cari.",
   imm_l3: "Temukan orang berharga Anda.",
-  imm_hint: "Gulir ke bawah"
+  imm_hint: "Gulir ke bawah",
+  imm_enter: "Lanjutkan"
 };
