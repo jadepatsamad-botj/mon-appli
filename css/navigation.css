@@ -90,3 +90,59 @@ body.nav-on { grid-template-columns: minmax(0, 1fr); }
 #new-strip .ifav { width: 76px; color: var(--on-olive); }
 #new-strip .ifav-pic { width: 70px; height: 70px; border-color: var(--cream); background: rgba(251,248,234,.15); color: var(--cream); }
 #new-strip .ifav-pic .cdot { border-color: var(--olive); }
+
+/* ===== Version ordinateur : en-tête complet en haut (voir js/navigation-ordi.js) ===== */
+.top-name { display: none; }
+@media (min-width: 1024px) {
+  html { overflow-x: clip; }
+  body.desk-nav { padding: 0 32px 48px !important; place-items: start center; }
+  body.desk-nav main { max-width: 1040px; }
+  body.desk-nav .hint { display: none; }
+
+  /* La barre du haut, sur toute la largeur de la fenêtre */
+  body.desk-nav .topbar { display: flex !important; position: sticky; top: 0; z-index: 45; align-items: stretch; gap: 20px;
+    height: 76px; box-sizing: border-box; margin: 0 calc(50% - 50vw) 28px !important; padding: 0 max(32px, calc(50vw - 600px)) !important;
+    background: rgba(255, 255, 255, .96) !important; border-bottom: 1px solid var(--line) !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  body.desk-nav .topbar > div:first-child { display: flex; align-items: center; }
+  body.desk-nav .topbar h1#app-name { font-size: 2.1rem !important; line-height: 1; margin: 0; cursor: pointer; }
+  body.desk-nav .topbar .sub { display: none; }
+
+  /* Les onglets, au centre-droite de la barre */
+  body.desk-nav .topbar #tabbar { position: static; margin-left: auto; display: flex; align-items: stretch; gap: 2px; height: 100%;
+    padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+  body.desk-nav #tabbar button { flex: none; max-width: none; justify-content: center; gap: 4px; padding: 0 18px; height: 100%;
+    font-size: .98rem; color: var(--fg); border-bottom: 3px solid transparent; border-radius: 0; }
+  body.desk-nav #tabbar button:hover { background: rgba(91, 93, 146, .06); }
+  body.desk-nav #tabbar button.on { color: var(--fg); font-weight: 700; border-bottom-color: #5b5d92; background: rgba(91, 93, 146, .08); }
+  body.desk-nav #tabbar svg { width: 26px; height: 26px; }
+  body.desk-nav #tabbar .nbadge { top: 10px; left: calc(50% + 4px); }
+
+  /* Mise à niveau + mon profil (photo et prénom) */
+  body.desk-nav .top-actions { margin-left: 12px; gap: 14px; }
+  body.desk-nav .top-upgrade { padding: 12px 22px; font-size: .98rem; background: #5b5d92 !important; color: #fff !important; border: 0 !important; }
+  body.desk-nav .top-upgrade:hover { background: #4b4d80 !important; }
+  body.desk-nav .top-me { width: auto; height: 48px; border-radius: 999px; padding: 3px 16px 3px 3px; display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--line) !important; background: var(--card); color: var(--fg); }
+  body.desk-nav .top-me img, body.desk-nav .top-me #top-initial { width: 40px; height: 40px; border-radius: 50%; flex: none; }
+  body.desk-nav .top-me #top-initial:empty { display: none; }
+  body.desk-nav .top-me #top-initial { display: grid; place-items: center; background: #ecebf5; color: #5b5d92; }
+  body.desk-nav .top-name { display: block; font-family: var(--font-title); font-size: 1.15rem; font-weight: 500; max-width: 140px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Contenu : plus large qu'un téléphone, mais lisible */
+  body.desk-nav main > section { max-width: 720px; margin-left: auto; margin-right: auto; }
+  body.desk-nav main > #feed, body.desk-nav main > #admin { max-width: none; }
+  body.desk-nav main > #chat { max-width: none; margin: 0; }
+  body.desk-nav #feed .feed { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 18px; }
+
+  /* Messages : l'en-tête reste visible au-dessus de la discussion */
+  body.desk-nav.chat-on { padding: 0 !important; }
+  body.desk-nav.chat-on .topbar { margin: 0 !important; position: fixed; left: 0; right: 0; top: 0; }
+  body.desk-nav #chat { top: 76px; }
+}
+@media (min-width: 1024px) and (prefers-color-scheme: dark) {
+  body.desk-nav .topbar { background: rgba(20, 19, 22, .96) !important; }
+  body.desk-nav #tabbar button.on { border-bottom-color: #aeb0e3; background: rgba(174, 176, 227, .1); }
+  body.desk-nav .top-me #top-initial { background: #2a2a3d; color: #d8d9f3; }
+}
