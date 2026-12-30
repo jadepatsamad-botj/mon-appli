@@ -216,3 +216,8 @@ body.app-on .mbti-quiz { background: var(--card); }
 /* Application Google Play / App Store : pas de boutons d'abonnement */
 html.store-app #top-upgrade, html.store-app #go-premium, html.store-app .plans, html.store-app [data-plan] { display: none !important; }
 html.store-app .locked button { display: none !important; }
+
+/* Écran « Nouveau mot de passe » ouvert depuis l'e-mail, sans être connecté */
+body.reset-on #landing { display: none !important; }
+body.reset-on main { display: block !important; }
+body.reset-on #reset { max-width: 460px; margin: 40px auto; }

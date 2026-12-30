@@ -64,6 +64,37 @@ document.addEventListener("submit", async function (e) {
   setTimeout(function () { btn.disabled = false; }, 30000);   // évite d'envoyer 10 e-mails d'affilée
 }, true);
 
+// ---------- Lien sûr de l'e-mail : ?token_hash=…&type=recovery ----------
+// Le lien de l'e-mail n'utilise plus le jeton tout de suite : certaines messageries (Outlook, Gmail…)
+// ouvrent les liens toutes seules pour les vérifier, ce qui « usait » le lien avant le membre.
+// Maintenant le lien ouvre l'écran « Nouveau mot de passe », et le jeton n'est utilisé
+// qu'au moment où le membre clique sur « Enregistrer ».
+var resetTokenHash = null;
+(function () {
+  var q = new URLSearchParams(window.location.search || "");
+  if (q.get("token_hash") && q.get("type") === "recovery") {
+    resetTokenHash = q.get("token_hash");
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+  }
+})();
+function openTokenReset() {
+  if (!resetTokenHash) return;
+  $("rpw").value = ""; $("rpw2").value = ""; say($("rpw-msg"), "", "");
+  document.body.classList.remove("landing-on", "auth-open");
+  document.body.classList.add("reset-on");
+  if (typeof bootDone === "function") bootDone();
+  _showSectionReset("reset");
+  window.scrollTo(0, 0);
+  setTimeout(function () { try { $("rpw").focus(); } catch (e) {} }, 80);
+}
+var _showSectionReset = showSection;
+showSection = function (name) {
+  // Tant que le lien n'est pas utilisé, on reste sur « Nouveau mot de passe »
+  if (resetTokenHash && name !== "reset") { openTokenReset(); return; }
+  return _showSectionReset.apply(this, arguments);
+};
+if (resetTokenHash) window.addEventListener("load", function () { setTimeout(openTokenReset, 300); });
+
 // ---------- Lien de l'e-mail expiré ou déjà utilisé ----------
 (function () {
   var h = (window.location.hash || "") + "&" + (window.location.search || "").replace(/^\?/, "");
@@ -106,12 +137,24 @@ $("rpw-form").addEventListener("submit", async function (e) {
   if (pw.length < 8) return say(msg, t("rpw_short"), "err");
   if (pw !== pw2) return say(msg, t("rpw_mismatch"), "err");
   $("rpw-save").disabled = true; say(msg, t("wait"), "");
+  if (resetTokenHash) {
+    // Le jeton du lien est utilisé seulement maintenant
+    var v = await db.auth.verifyOtp({ token_hash: resetTokenHash, type: "recovery" });
+    if (v && v.error) {
+      $("rpw-save").disabled = false;
+      resetTokenHash = null; document.body.classList.remove("reset-on");
+      show(null);
+      if (typeof goAuth === "function") goAuth("login"); else setMode("login");
+      return say($("msg"), t("link_expired"), "err");
+    }
+    currentUser = (v.data && (v.data.user || (v.data.session && v.data.session.user))) || currentUser;
+  }
   var r = await db.auth.updateUser({ password: pw });
   $("rpw-save").disabled = false;
   if (r && r.error) return say(msg, r.error.message, "err");
   // Mot de passe changé : on revient à la connexion pour se connecter avec le nouveau mot de passe
   var email = currentUser && currentUser.email;
-  recovering = false;
+  recovering = false; resetTokenHash = null; document.body.classList.remove("reset-on");
   try { history.replaceState(null, "", window.location.pathname); } catch (x) {}
   try { await db.auth.signOut({ scope: "local" }); } catch (x) {}
   show(null);
