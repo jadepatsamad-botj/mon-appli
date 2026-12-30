@@ -39,3 +39,4 @@
 @media (prefers-color-scheme: dark) { .imm-dating { color: inherit; } }
 .imm .lp-login, .imm .lp-join-s { white-space: nowrap; }
 @media (max-width: 420px) { .lp-logo .imm-dating { font-size: .55em; margin-left: .2em; } .imm .lp-bar { gap: 10px; } }
+.imm-droit .imm-dating { font-style: normal; }

@@ -18,6 +18,8 @@
   var land = $("landing"), hero = land && land.querySelector(".lp-hero");
   if (!land || !hero) return;
   document.documentElement.classList.add("imm");
+  // Démo : « dating » écrit droit (sans italique) avec ?immersif&droit
+  if (q.has("droit")) document.documentElement.classList.add("imm-droit");
 
   // ---------- 1. L'ouverture ----------
   var intro = document.createElement("section");
