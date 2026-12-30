@@ -189,8 +189,8 @@
     var root = document.documentElement.style;
     var T = [
       { k: "--dat-top", lab: "Hauteur (plus haut ← → plus bas)", min: -1.2, max: 0.3, step: 0.01, v: -0.30 },
-      { k: "--dat-gap", lab: "Écart avec le « e »", min: -0.1, max: 0.5, step: 0.01, v: 0.05 },
-      { k: "--dat-size", lab: "Taille de « dating »", min: 0.25, max: 0.7, step: 0.01, v: 0.42 }
+      { k: "--dat-gap", lab: "Écart avec le « e »", min: -0.1, max: 0.6, step: 0.01, v: 0.05 },
+      { k: "--dat-size", lab: "Taille de « dating »", min: 0.25, max: 1.2, step: 0.01, v: 0.42 }
     ];
     var box = document.createElement("div"); box.className = "imm-tune";
     box.innerHTML = '<h4>Régler « dating »</h4>';

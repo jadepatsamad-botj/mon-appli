@@ -67,3 +67,20 @@
 .imm-tune button { flex: 1; padding: 10px; border-radius: 999px; border: 1px solid #e6dfdb; background: #fff; font: inherit; cursor: pointer; }
 .imm-tune button.pri { background: #5b5d92; color: #fff; border-color: #5b5d92; }
 .imm-tune .tcode { margin: 10px 0 0; padding: 8px 10px; background: #f6f2ef; border-radius: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+/* « dating » : même police et même taille que « Jade », en italique, sur la même ligne */
+.imm-brand { gap: var(--dat-gap, .22em); }
+.imm-brand .imm-dating { top: var(--dat-top, 0em); font-size: var(--dat-size, 1em); }
+.lp-logo .imm-dating { font-size: 1em; top: 0; margin-left: .22em; }
+@media (max-width: 420px) { .lp-logo .imm-dating { font-size: 1em; margin-left: .2em; } }
+@media (max-width: 420px) {
+  .imm .lp-bar { gap: 8px; }
+  .imm .lp-logo { font-size: 1.3rem; white-space: nowrap; }
+  .imm .lp-login { font-size: .85rem; padding-left: 4px; padding-right: 4px; }
+  .imm .lp-join-s { padding-left: 12px; padding-right: 12px; font-size: .85rem; }
+}
+/* Correction : c'est « Jade » qui est en italique (même police, même taille) ; « dating » reprend sa place d'avant */
+.imm-brand, .imm .lp-logo { font-style: italic; }
+.imm-brand { gap: var(--dat-gap, .05em); }
+.imm-brand .imm-dating { top: var(--dat-top, -.3em); font-size: var(--dat-size, .42em); }
+.lp-logo .imm-dating { font-size: .62em; top: -.2em; margin-left: .1em; }
+@media (max-width: 420px) { .lp-logo .imm-dating { font-size: .55em; margin-left: .08em; } }
