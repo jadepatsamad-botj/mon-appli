@@ -39,8 +39,14 @@
       '<div class="imm-hint"><span data-i18n="imm_hint"></span><i aria-hidden="true"></i></div>' +
     '</div>';
   land.insertBefore(intro, hero);
+  // Textes de secours (au cas où le fichier de traductions en mémoire du navigateur serait plus ancien)
+  var IMM_TXT = {
+    fr: { imm_l1: "Rencontres sincères · Communauté asiatique", imm_l2: "Chacun porte une moitié.", imm_l3: "Trouvez votre précieux.", imm_hint: "Faites défiler" },
+    en: { imm_l1: "Sincere dating · Asian community", imm_l2: "Everyone carries one half.", imm_l3: "Find your precious one.", imm_hint: "Scroll" }
+  };
+  function tx(k) { var v = t(k); return v !== k ? v : ((IMM_TXT[lang] || IMM_TXT.fr)[k] || IMM_TXT.fr[k]); }
   function paintTexts() {
-    Array.prototype.forEach.call(intro.querySelectorAll("[data-i18n]"), function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    Array.prototype.forEach.call(intro.querySelectorAll("[data-i18n]"), function (el) { el.textContent = tx(el.getAttribute("data-i18n")); });
   }
   paintTexts();
   var _applyI18nImm = applyI18n;
