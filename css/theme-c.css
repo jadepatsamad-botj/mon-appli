@@ -1,0 +1,60 @@
+/* Démo palette C · Noir, blanc & or champagne (activée par ?theme=c) */
+:root {
+  --olive: #0b0b0b; --olive-light: #3a3a3a; --olive-dark: #000000; --cream: #ffffff; --on-olive: #0b0b0b; --blush: #f5f1e8;
+  --bg: #ffffff; --card: #ffffff; --fg: #0b0b0b; --muted: #6e6e6e;
+  --line: #ebebeb; --accent: #0b0b0b; --accent-fg: #ffffff; --gold: #a8894d; --ok: #2f6b4f; --err: #a3332a;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --olive: #f2efe8; --olive-light: #ffffff; --olive-dark: #d9d4c8; --cream: #0b0b0b; --on-olive: #0b0b0b; --blush: #1a1814;
+    --bg: #0b0b0b; --card: #141414; --fg: #f2efe8; --muted: #a3a09a; --line: #262626; --accent: #f2efe8; --accent-fg: #0b0b0b; --gold: #c9a96a; }
+}
+html.theme-c, html.theme-c body { background: var(--bg) !important; }
+#landing, .lpq { --lp-ink: #0b0b0b !important; --lp-mute: #6e6e6e !important; --lp-line: #ebebeb !important; --lp-peri: #0b0b0b !important; --lp-blush: #f5f1e8 !important; --lp-terra: #a8894d !important; }
+.lp-kicker { color: #a8894d !important; }
+.lp-join-s:hover, .lp-btn:hover { background: #2a2a2a !important; }
+.lp-login:hover { color: #a8894d !important; }
+.lpq-cell.nt, .lpq-card.a { background: #f7f7f7 !important; } .lpq-cell.nf, .lpq-card.b { background: #f5f1e8 !important; }
+
+/* Boutons : noir plein, secondaires bord fin or */
+.primary { background: #0b0b0b !important; color: #fff !important; }
+.primary:hover { background: #2a2a2a !important; }
+.secondary:hover { border-color: #a8894d !important; }
+.nbadge { background: #a8894d !important; }
+.tag.verified { color: #a8894d !important; }
+#new-strip .ifav-pic { background: #f5f1e8 !important; color: #7a6232 !important; }
+
+/* En-tête ordi */
+body.desk-nav #tabbar button:hover { background: rgba(0,0,0,.04) !important; }
+body.desk-nav #tabbar button.on { border-bottom-color: #a8894d !important; background: transparent !important; color: #0b0b0b !important; }
+body.desk-nav .top-upgrade { background: #0b0b0b !important; color: #fff !important; }
+body.desk-nav .top-upgrade:hover { background: #2a2a2a !important; }
+body.desk-nav .top-me #top-initial { background: #f5f1e8 !important; color: #7a6232 !important; }
+.f-opts input { accent-color: #0b0b0b !important; }
+#tabbar button.on, #tabbar button[aria-selected="true"] { color: #0b0b0b !important; }
+
+/* Messages */
+#chat, .chat { --bub-me: #f5f1e8 !important; --chat-bg: #fafafa !important; --chat-motif: transparent !important; }
+.cav, .bav { background: #0b0b0b !important; color: #fff !important; }
+.ipic.ph, .ifav-pic.ph { background: linear-gradient(160deg, #3a3a3a, #0b0b0b) !important; }
+#chat .chat-form button { background: #0b0b0b !important; color: #fff !important; }
+.jbox-logo { background: #0b0b0b !important; color: #e8d9b5 !important; }
+.bio-wc.ok { color: #7a6232 !important; }
+.bar span { background: linear-gradient(90deg, #0b0b0b, #a8894d) !important; }
+
+/* Écran du cadenas */
+.imm-enter { background: #0b0b0b !important; box-shadow: 0 10px 28px rgba(0,0,0,.25) !important; }
+.imm-enter:hover { background: #2a2a2a !important; }
+.imm-enter:focus-visible { outline-color: #a8894d !important; }
+.imm-hint { color: #6e6e6e !important; }
+
+/* Fonds : blanc pur partout (plus de crème rosé) */
+body.app-on, body.boot-app { --bg: #ffffff !important; }
+html.theme-c:has(body.app-on), html.theme-c:has(body.boot-app) { background: #ffffff !important; }
+body.app-on .topbar, body.desk-nav .topbar { background: rgba(255, 255, 255, .96) !important; }
+body.app-on #tabbar { background: rgba(255, 255, 255, .96) !important; }
+body.desk-nav .topbar #tabbar { background: transparent !important; }
+#chat, .chat { --chat-bg: #ffffff !important; --chat-lattice: none !important; }
+#chat { background-image: none !important; }
+.fcheck, .cname .fcheck, .il1 .fcheck, .cside-name .fcheck { background: #a8894d !important; color: #fff !important; }
+.imm-gate { background: radial-gradient(ellipse at 50% 42%, #ffffff 0%, #fafafa 55%, #f2f2f2 100%) !important; }
+@media (prefers-color-scheme: dark) { .imm-gate { background: radial-gradient(ellipse at 50% 42%, #1a1a1a 0%, #0e0e0e 60%, #070707 100%) !important; } }
