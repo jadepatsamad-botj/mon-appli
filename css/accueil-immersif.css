@@ -53,3 +53,17 @@
 .lp-logo .imm-dating { top: -.38em; }
 .imm-dating { top: -.3em; }
 .lp-logo .imm-dating { top: -.2em; }
+/* Réglages en direct (?immersif&reglage) : hauteur, écart et taille de « dating » */
+.imm-brand { gap: var(--dat-gap, .05em); }
+.imm-brand .imm-dating { top: var(--dat-top, -.3em); font-size: var(--dat-size, .42em); }
+.lp-logo .imm-dating { top: calc(var(--dat-top, -.3em) * .66); margin-left: var(--dat-gap, .1em); }
+.imm-tune { position: fixed; right: 16px; bottom: 16px; z-index: 80; width: 300px; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 16px 18px;
+  background: #fff; color: #1f1c1b; border: 1px solid #e6dfdb; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.15); font: 14px/1.4 var(--font, system-ui); }
+.imm-tune h4 { margin: 0 0 10px; font-size: 15px; }
+.imm-tune label { display: block; margin: 10px 0 2px; font-weight: 600; }
+.imm-tune input[type=range] { width: 100%; accent-color: #5b5d92; }
+.imm-tune .tv { float: right; font-weight: 400; color: #5e5856; }
+.imm-tune .tb { display: flex; gap: 8px; margin-top: 12px; }
+.imm-tune button { flex: 1; padding: 10px; border-radius: 999px; border: 1px solid #e6dfdb; background: #fff; font: inherit; cursor: pointer; }
+.imm-tune button.pri { background: #5b5d92; color: #fff; border-color: #5b5d92; }
+.imm-tune .tcode { margin: 10px 0 0; padding: 8px 10px; background: #f6f2ef; border-radius: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }

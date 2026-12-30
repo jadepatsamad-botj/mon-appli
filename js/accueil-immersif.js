@@ -184,6 +184,40 @@
   start3D();
   requestAnimationFrame(frame);
 
+  // ---------- Réglage de « dating » en direct (?immersif&reglage) ----------
+  if (q.has("reglage")) {
+    var root = document.documentElement.style;
+    var T = [
+      { k: "--dat-top", lab: "Hauteur (plus haut ← → plus bas)", min: -1.2, max: 0.3, step: 0.01, v: -0.30 },
+      { k: "--dat-gap", lab: "Écart avec le « e »", min: -0.1, max: 0.5, step: 0.01, v: 0.05 },
+      { k: "--dat-size", lab: "Taille de « dating »", min: 0.25, max: 0.7, step: 0.01, v: 0.42 }
+    ];
+    var box = document.createElement("div"); box.className = "imm-tune";
+    box.innerHTML = '<h4>Régler « dating »</h4>';
+    var code = document.createElement("p"); code.className = "tcode";
+    function codeText() { return "Hauteur " + T[0].v.toFixed(2) + " · Écart " + T[1].v.toFixed(2) + " · Taille " + T[2].v.toFixed(2); }
+    T.forEach(function (o) {
+      var l = document.createElement("label"), val = document.createElement("span"), r = document.createElement("input");
+      val.className = "tv"; l.textContent = o.lab; l.appendChild(val);
+      r.type = "range"; r.min = o.min; r.max = o.max; r.step = o.step; r.value = o.v;
+      function upd() { o.v = parseFloat(r.value); val.textContent = o.v.toFixed(2); root.setProperty(o.k, o.v + "em"); code.textContent = codeText(); }
+      r.addEventListener("input", upd); box.appendChild(l); box.appendChild(r); o.upd = upd; o.r = r;
+    });
+    box.appendChild(code);
+    var tb = document.createElement("div"); tb.className = "tb";
+    var reset = document.createElement("button"); reset.type = "button"; reset.textContent = "Remettre";
+    reset.onclick = function () { [-0.30, 0.05, 0.42].forEach(function (v, i) { T[i].r.value = v; T[i].upd(); }); };
+    var copy = document.createElement("button"); copy.type = "button"; copy.className = "pri"; copy.textContent = "Copier les réglages";
+    copy.onclick = function () {
+      var txt = codeText();
+      try { navigator.clipboard.writeText(txt).then(function () { copy.textContent = "Copié ✓"; setTimeout(function () { copy.textContent = "Copier les réglages"; }, 1800); }); }
+      catch (e) { prompt("Copie ce texte :", txt); }
+    };
+    tb.appendChild(reset); tb.appendChild(copy); box.appendChild(tb);
+    document.body.appendChild(box);
+    T.forEach(function (o) { o.upd(); });
+  }
+
   // ---------- 2. Les blocs apparaissent en fondu ----------
   if (reduce || !("IntersectionObserver" in window)) return;
   var sel = [".lp-hero-text > *", ".lp-map", ".lp-map-grid > article", ".lp-types-text > *", ".lp-types-grid > *", ".lp-types-cta",
