@@ -221,3 +221,6 @@ html.store-app .locked button { display: none !important; }
 body.reset-on #landing { display: none !important; }
 body.reset-on main { display: block !important; }
 body.reset-on #reset { max-width: 460px; margin: 40px auto; }
+
+/* Photo d'un profil ouvert : on la montre en entier, dans ses vraies proportions (plus de recadrage) */
+.view-photo { display: block; width: 100%; height: auto !important; aspect-ratio: auto !important; max-height: 78vh !important; object-fit: contain !important; }
