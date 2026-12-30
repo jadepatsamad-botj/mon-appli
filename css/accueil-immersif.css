@@ -1,21 +1,20 @@
 /* Page d'accueil : écran d'ouverture en plein écran avec le cadenas de jade (js/accueil-immersif.js) */
-html.imm-gated body.landing-on { overflow: hidden; }
+html.imm-gated body { overflow: hidden; }
 html.imm-gated .lp-bar { visibility: hidden; }
-.imm-gate { position: fixed; inset: 0; z-index: 50; overflow: hidden; padding: 0 !important;
+.imm-gate { position: fixed; inset: 0; z-index: 80; overflow: hidden; padding: 0 !important;
   background: radial-gradient(ellipse at 50% 42%, #fdf7f4 0%, #f7efea 48%, #efe6ee 100%); transition: opacity .8s ease, transform .8s ease; }
 .imm-gate.out { opacity: 0; transform: translateY(-3%); pointer-events: none; }
 @media (prefers-color-scheme: dark) { .imm-gate { background: radial-gradient(ellipse at 50% 42%, #26232c 0%, #1b1a20 60%, #141318 100%); } }
 .imm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s ease; }
 .imm-3d .imm-canvas { opacity: 1; }
 .imm-svg { position: absolute; left: 50%; top: 40%; width: min(70vw, 420px); transform: translate(-50%, -50%); transition: opacity .6s ease; overflow: visible; }
-#landing .imm-svg path, #landing .imm-svg rect { stroke-width: inherit; }
-#landing .imm-svg path[fill], #landing .imm-svg circle[fill]:not([fill="none"]), #landing .imm-svg rect { stroke: none; }
-#landing .imm-svg .imm-shackle, #landing .imm-key circle { fill: none; }
+.imm-svg path[fill], .imm-svg circle[fill]:not([fill="none"]), .imm-svg rect { stroke: none; }
+.imm-svg .imm-shackle, .imm-svg .imm-key circle { fill: none; }
 .imm-3d .imm-svg { opacity: 0; }
 .imm-line { position: absolute; left: 0; right: 0; bottom: 19%; margin: 0; padding: 0 24px; text-align: center; opacity: 0;
-  font-family: var(--font-title); font-size: clamp(1.8rem, 4.4vw, 3.4rem); line-height: 1.15; color: var(--lp-ink); will-change: opacity, transform; }
+  font-family: var(--font-title); font-size: clamp(1.8rem, 4.4vw, 3.4rem); line-height: 1.15; color: #1f1c1b; will-change: opacity, transform; }
 .imm-note { position: absolute; left: 50%; bottom: 7%; width: min(640px, calc(100% - 48px)); margin: 0 0 0 calc(min(640px, calc(100% - 48px)) / -2); opacity: 0;
-  font-family: var(--font-title); font-style: italic; font-size: 1rem; line-height: 1.5; text-align: center; color: var(--lp-mute); }
+  font-family: var(--font-title); font-style: italic; font-size: 1rem; line-height: 1.5; text-align: center; color: #5e5856; }
 .imm-enter { position: absolute; left: 50%; bottom: 8%; transform: translate(-50%, 12px); opacity: 0; transition: opacity .7s ease, transform .7s ease;
   padding: 16px 34px; white-space: nowrap; border: 0; border-radius: 999px; background: #5b5d92; color: #fff; font: 600 1.05rem var(--font); cursor: pointer;
   box-shadow: 0 10px 28px rgba(91, 93, 146, .35); }
@@ -23,7 +22,7 @@ html.imm-gated .lp-bar { visibility: hidden; }
 .imm-enter:hover { background: #4b4d80; }
 .imm-enter:focus-visible { outline: 3px solid #f3d9d0; outline-offset: 3px; }
 .imm-hint { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
-  font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lp-mute); transition: opacity .4s ease; }
+  font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: #5e5856; transition: opacity .4s ease; pointer-events: none; }
 .imm-hint i { width: 1px; height: 36px; background: currentColor; transform-origin: top; animation: imm-drip 1.8s ease-in-out infinite; }
 @keyframes imm-drip { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 @media (max-width: 700px) {
@@ -40,3 +39,4 @@ html.imm-gated .lp-bar { visibility: hidden; }
   .imm-hint i { animation: none; }
   .imm-gate, .imm-enter { transition: none; }
 }
+@media (prefers-color-scheme: dark) { .imm-line { color: #f3eeea; } .imm-note, .imm-hint { color: #bdb5b1; } }

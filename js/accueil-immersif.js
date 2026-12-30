@@ -5,8 +5,8 @@
 //  3. 5 secondes plus tard : « Trouvez votre précieux. »
 //  4. Une clé arrive par la droite, entre dans le trou carré de la pièce, tourne : le cadenas s'ouvre.
 //  5. Un bouton « Accéder à la suite » montre le reste de la page.
-// Pas d'ouverture si on l'a déjà vue dans cet onglet, pour un lien de mot de passe / de confirmation,
-// ou avec ?immersif=0. ?intro la rejoue.
+// Elle s'affiche à chaque ouverture et à chaque rechargement de Jade, pour tout le monde (visiteurs et membres),
+// sauf pour un lien de mot de passe / de confirmation reçu par e-mail, ou avec ?immersif=0.
 
 (function () {
   var q = new URLSearchParams(location.search);
@@ -65,7 +65,7 @@
       '<p class="imm-note" data-i18n="imm_note_lock"></p>' +
       '<button type="button" class="imm-enter" data-i18n="imm_enter" hidden></button>' +
       '<div class="imm-hint"><span data-i18n="imm_hint"></span><i aria-hidden="true"></i></div>';
-    land.insertBefore(gate, land.firstChild);
+    document.body.appendChild(gate);   // par-dessus tout : page d'accueil comme appli
     function paintTexts() { Array.prototype.forEach.call(gate.querySelectorAll("[data-i18n]"), function (el) { el.textContent = tx(el.getAttribute("data-i18n")); }); }
     paintTexts();
     gatePaint = paintTexts;
@@ -264,7 +264,7 @@
       gate.classList.add("out");
       if (bar) bar.removeAttribute("inert");
       document.documentElement.classList.remove("imm-gated");
-      window.scrollTo(0, 0);
+      if (document.body.classList.contains("landing-on")) window.scrollTo(0, 0);
       reveals();
       setTimeout(function () {
         gate.remove();
@@ -275,13 +275,13 @@
     // On ne dessine que si l'écran d'ouverture est affiché (un membre connecté ne le voit jamais)
     var looping = false, started3D = false;
     function frame(now) {
-      if (done || !document.body.classList.contains("landing-on")) { looping = false; return; }
+      if (done) { looping = false; return; }
       requestAnimationFrame(frame);
       paint(now);
     }
     function kick() {
       var cl = document.body.classList;
-      if (done || !cl.contains("landing-on") || cl.contains("boot-app")) return;   // pas pendant le démarrage d'un membre connecté
+      if (done) return;
       if (!started3D) { started3D = true; start3D(); }
       if (!looping) { looping = true; requestAnimationFrame(frame); }
     }
@@ -295,8 +295,8 @@
   var _applyI18nImm = applyI18n;
   applyI18n = function () { var out = _applyI18nImm.apply(this, arguments); try { if (gatePaint) gatePaint(); } catch (e) {} return out; };
 
-  // Première arrivée : l'ouverture, sauf si on l'a déjà vue dans cet onglet, pour un lien reçu par e-mail, ou avec ?immersif=0
-  if (q.get("immersif") === "0" || special || (seenGate && !q.has("intro"))) reveals();
+  // À chaque ouverture de Jade : l'ouverture (sauf lien reçu par e-mail, ou ?immersif=0)
+  if (q.get("immersif") === "0" || special) reveals();
   else openGate();
 
   // Quand on sort de Jade (déconnexion), le cadenas réapparaît
@@ -312,7 +312,6 @@
       setTimeout(function () {
         var m = $("msg");
         if (m && m.textContent.trim()) return;
-        if (!document.body.classList.contains("landing-on")) return;
         window.scrollTo(0, 0);
         openGate();
       }, 50);
