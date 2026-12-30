@@ -531,5 +531,9 @@ I18N.en = {
   opt_seen: "Already seen",
   opt_viewed_me: "Viewed my profile",
   opt_my_favs: "In my favourites",
-  opt_fav_me: "Added me to favourites"
+  opt_fav_me: "Added me to favourites",
+  imm_l1: "Sincere dating · Asian community",
+  imm_l2: "Everyone carries one half.",
+  imm_l3: "Find your precious one.",
+  imm_hint: "Scroll"
 };

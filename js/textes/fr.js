@@ -531,5 +531,9 @@ I18N.fr = {
   opt_seen: "Déjà vu",
   opt_viewed_me: "A consulté mon profil",
   opt_my_favs: "Dans mes favoris",
-  opt_fav_me: "M'a ajouté à ses favoris"
+  opt_fav_me: "M'a ajouté à ses favoris",
+  imm_l1: "Rencontres sincères · Communauté asiatique",
+  imm_l2: "Chacun porte une moitié.",
+  imm_l3: "Trouvez votre précieux.",
+  imm_hint: "Faites défiler"
 };

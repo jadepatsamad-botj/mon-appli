@@ -1,0 +1,33 @@
+/* Page d'accueil « immersive » (proposition) : seulement avec ?immersif dans l'adresse (js/accueil-immersif.js) */
+.imm-intro { position: relative; height: 320vh; padding: 0 !important; }
+.imm-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; opacity: calc(1 - var(--fade, 0));
+  background: radial-gradient(ellipse at 50% 46%, #fdf7f4 0%, #f7efea 45%, #efe6ee 100%); }
+@media (prefers-color-scheme: dark) { .imm-stage { background: radial-gradient(ellipse at 50% 46%, #26232c 0%, #1b1a20 60%, #141318 100%); } }
+.imm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s ease; }
+.imm-3d .imm-canvas { opacity: 1; }
+.imm-svg { position: absolute; left: 50%; top: 46%; width: min(72vw, 440px); transform: translate(-50%, -50%); transition: opacity .6s ease; overflow: visible; }
+#landing .imm-svg path { stroke: none; }
+#landing .imm-svg .imm-l { fill: url(#imm-g1); }
+#landing .imm-svg .imm-r { fill: url(#imm-g2); }
+.imm-3d .imm-svg { opacity: 0; }
+.imm-lines { position: absolute; inset: 0; pointer-events: none; }
+.imm-line { position: absolute; left: 0; right: 0; margin: 0; padding: 0 24px; text-align: center; will-change: opacity, transform; }
+.imm-l1 { top: 12%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.imm-brand { font-family: var(--font-title); font-size: clamp(3.4rem, 9vw, 7.5rem); line-height: 1; color: var(--lp-ink); letter-spacing: -.01em; }
+.imm-sub { font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; color: var(--lp-mute); }
+.imm-l2, .imm-l3 { bottom: 11%; font-family: var(--font-title); font-size: clamp(1.7rem, 4.2vw, 3.2rem); line-height: 1.15; color: var(--lp-ink); opacity: 0; }
+.imm-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--lp-mute); }
+.imm-hint i { width: 1px; height: 34px; background: currentColor; transform-origin: top; animation: imm-drip 1.8s ease-in-out infinite; }
+@keyframes imm-drip { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (max-width: 700px) { .imm-intro { height: 260vh; } .imm-l1 { top: 14%; } .imm-l2, .imm-l3 { bottom: 16%; } }
+
+/* Les blocs de la page apparaissent en fondu, l'un après l'autre */
+.imm #landing .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .9s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+.imm #landing .rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .imm-intro { height: 100vh; }
+  .imm-hint i { animation: none; }
+  .imm #landing .rv { opacity: 1; transform: none; transition: none; }
+}
