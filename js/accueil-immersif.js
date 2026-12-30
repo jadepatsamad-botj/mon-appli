@@ -1,25 +1,19 @@
-// Page d'accueil « immersive » (proposition à tester) : https://jadedating.app/?immersif
-// - Ouverture : deux moitiés d'un disque de jade (le « bi ») qui se rejoignent quand on fait défiler,
-//   avec trois phrases qui apparaissent l'une après l'autre.
+// Page d'accueil « immersive » : ouverture animée avec le cadenas de jade (activée pour tous les visiteurs)
+// - Ouverture : un cadenas de jade chinois dont l'anse se referme quand on fait défiler, avec trois phrases
+//   et la signification du cadenas en petit italique. (?disque : l'ancienne version avec le disque « bi ».)
 // - Ensuite, les blocs de la page apparaissent en fondu quand on arrive dessus.
-// Rien ne change pour les visiteurs tant que l'adresse ne contient pas « ?immersif ».
 
 (function () {
   var q = new URLSearchParams(location.search);
-  var on = q.has("immersif");
-  try {
-    if (q.get("immersif") === "0") { sessionStorage.removeItem("jade_imm"); on = false; }
-    else if (on) sessionStorage.setItem("jade_imm", "1");
-    else on = sessionStorage.getItem("jade_imm") === "1";
-  } catch (e) {}
-  if (!on) return;
+  // Activée pour tous les visiteurs. ?immersif=0 la coupe (pour tester) ; ?disque montre l'ancienne version avec le disque.
+  if (q.get("immersif") === "0") return;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LOCK = q.has("cadenas");   // démo : cadenas de jade chinois (长命锁) au lieu du disque
+  var LOCK = !q.has("disque");   // cadenas de jade chinois (长命锁)
   var land = $("landing"), hero = land && land.querySelector(".lp-hero");
   if (!land || !hero) return;
   document.documentElement.classList.add("imm");
-  if (q.has("cadenas")) document.documentElement.classList.add("imm-lock");
+  if (LOCK) document.documentElement.classList.add("imm-lock");
   // Démo : « dating » écrit droit (sans italique) avec ?immersif&droit
   if (q.has("droit")) document.documentElement.classList.add("imm-droit");
 
@@ -253,13 +247,12 @@
   }
   window.addEventListener("resize", resize);
 
-  // On ne dessine que lorsque l'ouverture est à l'écran
-  var visible = true;
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(intro);
-  var t0 = performance.now();
+  // On ne dessine que lorsque l'ouverture est à l'écran ; la 3D ne se charge qu'à la première apparition
+  // (un membre connecté ne voit pas cette page : rien n'est chargé ni calculé pour lui)
+  var visible = false, looping = false, started3D = false, t0 = performance.now();
   function frame(now) {
+    if (!visible) { looping = false; return; }
     requestAnimationFrame(frame);
-    if (!visible || intro.offsetParent === null) return;
     paint();
     if (three) {
       var k = (now - t0) / 1000;
@@ -269,9 +262,15 @@
       three.renderer.render(three.scene, three.camera);
     }
   }
+  function onShow(isVisible) {
+    visible = isVisible;
+    if (!visible) return;
+    if (!started3D) { started3D = true; start3D(); }
+    if (!looping) { looping = true; requestAnimationFrame(frame); }
+  }
   paint();
-  start3D();
-  requestAnimationFrame(frame);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { onShow(e[0].isIntersecting); }).observe(intro);
+  else onShow(true);
 
   // ---------- Réglage de « dating » en direct (?immersif&reglage) ----------
   if (q.has("reglage")) {

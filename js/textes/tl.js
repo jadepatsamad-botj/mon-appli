@@ -591,5 +591,10 @@ I18N.tl = {
   opt_seen: "Nakita na",
   opt_viewed_me: "Tumingin sa profile ko",
   opt_my_favs: "Nasa favorites ko",
-  opt_fav_me: "Idinagdag ako sa favorites"
+  opt_fav_me: "Idinagdag ako sa favorites",
+  imm_l1: "Tapat na pakikipag-date · Komunidad ng Asyano",
+  imm_l2_lock: "Ang mahalaga ay dapat ingatan.",
+  imm_note_lock: "Sa China, ang “kandado ng mahabang buhay” (长命锁) ay anting-anting na ibinibigay sa mga mahal sa buhay para protektahan sila at hilingin ang mahabang buhay. Sa Jade, iniingatan nito ang tunay na mahalaga: ang taong hinahanap mo.",
+  imm_l3: "Hanapin ang iyong mahal.",
+  imm_hint: "Mag-scroll pababa"
 };

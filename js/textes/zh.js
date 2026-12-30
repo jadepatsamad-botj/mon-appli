@@ -531,5 +531,10 @@ I18N.zh = {
   opt_seen: "已看过",
   opt_viewed_me: "看过我的资料",
   opt_my_favs: "我的收藏",
-  opt_fav_me: "收藏了我"
+  opt_fav_me: "收藏了我",
+  imm_l1: "真诚交友 · 亚洲社群",
+  imm_l2_lock: "珍贵之物，值得珍藏。",
+  imm_note_lock: "在中国，“长命锁”是送给所爱之人的吉祥物，寓意护佑平安、长命百岁。在 Jade，它守护最重要的东西：你在寻找的那个人。",
+  imm_l3: "找到你的珍宝。",
+  imm_hint: "向下滑动"
 };
