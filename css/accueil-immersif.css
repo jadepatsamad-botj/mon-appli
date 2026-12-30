@@ -43,3 +43,8 @@
 /* « dating » un peu plus haut que la ligne de « Jade » */
 .imm-dating { position: relative; top: -.5em; }
 .lp-logo .imm-dating { top: -.35em; }
+/* Plus près du « e » et encore un peu plus haut */
+.imm-brand { gap: .05em; }
+.imm-dating { top: -.8em; }
+.lp-logo .imm-dating { margin-left: .1em; top: -.55em; }
+@media (max-width: 420px) { .lp-logo .imm-dating { margin-left: .08em; } }
