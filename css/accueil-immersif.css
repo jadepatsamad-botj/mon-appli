@@ -87,3 +87,6 @@
 /* « Jade » comme avant : droit, police d'origine (seul « dating » est en italique) */
 .imm-brand, .imm .lp-logo { font-style: normal; }
 .imm-brand .imm-dating, .lp-logo .imm-dating { font-style: italic; }
+/* « Jade » penché comme un italique, mais avec ses lettres d'origine et la même taille */
+.imm-jade { display: inline-block; font-style: normal; transform: skewX(-12deg); transform-origin: 50% 85%; }
+.lp-logo .imm-dating { margin-left: .2em; }

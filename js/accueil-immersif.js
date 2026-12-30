@@ -34,7 +34,7 @@
         '<path class="imm-half imm-r" d="M3 -90 A90 90 0 0 1 3 90 L3 32 A32 32 0 0 0 3 -32 Z" fill="url(#imm-g2)"/>' +
       '</svg>' +
       '<div class="imm-lines">' +
-        '<p class="imm-line imm-l1"><span class="imm-brand">Jade<em class="imm-dating">dating</em></span><span class="imm-sub" data-i18n="imm_l1"></span></p>' +
+        '<p class="imm-line imm-l1"><span class="imm-brand"><span class="imm-jade">Jade</span><em class="imm-dating">dating</em></span><span class="imm-sub" data-i18n="imm_l1"></span></p>' +
         '<p class="imm-line imm-l2" data-i18n="imm_l2"></p>' +
         '<p class="imm-line imm-l3" data-i18n="imm_l3"></p>' +
       '</div>' +
@@ -43,6 +43,9 @@
   land.insertBefore(intro, hero);
   // Démo : « dating » en italique à côté de Jade, aussi dans la barre du haut
   var logo = land.querySelector(".lp-logo");
+  if (logo && !logo.querySelector(".imm-jade")) {   // « Jade » penché (mêmes lettres, même taille)
+    var jw = document.createElement("span"); jw.className = "imm-jade"; jw.textContent = logo.textContent.trim(); logo.textContent = ""; logo.appendChild(jw);
+  }
   if (logo && !logo.querySelector(".imm-dating")) { var em = document.createElement("em"); em.className = "imm-dating"; em.textContent = "dating"; logo.appendChild(em); }
   // Textes de secours (au cas où le fichier de traductions en mémoire du navigateur serait plus ancien)
   var IMM_TXT = {
